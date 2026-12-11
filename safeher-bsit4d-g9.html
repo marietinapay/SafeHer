@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="SafeHer helps women and girls  learn about online harassment, cyberstalking, digital privacy, and safer ways to seek help.">
-<meta name="theme-color" content="#ECEBE5">
+<meta name="theme-color" content="#FFF4F5">
 <title>SafeHer | Your Digital Space. Your Rules.</title>
 <script>document.documentElement.classList.add("js","is-loading");</script>
 <style>
@@ -275,6 +275,7 @@ ul.clean li{margin:8px 0}
 .checklist{display:grid;gap:12px}
 .check-row{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--line);border-radius:15px;padding:14px;background:var(--bg);transition:background-color .25s,border-color .25s;cursor:pointer}
 .check-row:has(input:checked){background:var(--mint);border-color:var(--mint-d)}
+.check-row.random-pick{outline:2px solid var(--rose);outline-offset:3px}
 .check-row input{width:20px;height:20px;accent-color:var(--rose-d);margin-top:3px;flex:0 0 auto}
 .check-progress{font-weight:800;margin:14px 0 0}
 .scenario-options{display:grid;gap:10px;margin:14px 0}
@@ -473,9 +474,99 @@ footer{padding:48px 0 30px}
  .fl-g,.fl-d{display:none}
 }
 @media(prefers-reduced-motion:reduce){.scrub .sw{opacity:1}.scroll-hint i:after{animation:none}.hero-art2:before,.hero-art2:after,.nav-cta{animation:none}}
+
+
+/* ===== SafeHer dreamy motion layer (visual-only enhancement) ===== */
+:root{
+  color-scheme:light;
+  --dream-a:rgba(255,184,198,.48);
+  --dream-b:rgba(205,184,242,.42);
+  --dream-c:rgba(255,211,181,.43);
+  --dream-d:rgba(232,194,231,.34);
+  --glass:rgba(255,255,255,.58);
+  --glass-line:rgba(255,255,255,.72);
+  --ambient-opacity:.9;
+}
+html{background-color:#fff4f5;background-image:linear-gradient(135deg,#fff7f5 0%,#f8edf5 38%,#f2edfc 68%,#fff3e9 100%);background-attachment:fixed}
+body{background:transparent;overflow-x:hidden}
+body:after{content:"";position:fixed;inset:-18%;z-index:-2;pointer-events:none;opacity:var(--ambient-opacity);background:
+ radial-gradient(ellipse 34% 30% at 12% 18%,var(--dream-a),transparent 72%),
+ radial-gradient(ellipse 32% 36% at 83% 12%,var(--dream-b),transparent 72%),
+ radial-gradient(ellipse 38% 34% at 76% 78%,var(--dream-c),transparent 72%),
+ radial-gradient(ellipse 34% 38% at 18% 82%,var(--dream-d),transparent 72%);
+ filter:blur(28px);transform:translate3d(0,0,0);animation:liquidDrift 34s ease-in-out infinite alternate}
+@keyframes liquidDrift{0%{transform:translate3d(-2%,1%,0) scale(1) rotate(0deg)}35%{transform:translate3d(2%,-1%,0) scale(1.07,.98) rotate(3deg)}70%{transform:translate3d(-1%,-2%,0) scale(.98,1.06) rotate(-2deg)}100%{transform:translate3d(2%,2%,0) scale(1.04,1.02) rotate(2deg)}}
+.ambient-layer{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict}
+.ambient-orb{position:absolute;display:block;border-radius:42% 58% 63% 37% / 44% 42% 58% 56%;filter:blur(1px);opacity:.32;will-change:transform;animation:orbFloat var(--duration,26s) ease-in-out infinite alternate;transform:translate3d(0,0,0)}
+.ambient-orb:nth-child(1){width:clamp(100px,19vw,280px);height:clamp(100px,19vw,280px);left:4%;top:18%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.8),rgba(238,147,174,.34) 52%,rgba(238,147,174,0) 74%);--duration:31s}
+.ambient-orb:nth-child(2){width:clamp(120px,23vw,330px);height:clamp(120px,23vw,330px);right:2%;top:42%;background:radial-gradient(circle at 40% 35%,rgba(255,255,255,.72),rgba(174,151,224,.34) 55%,transparent 75%);--duration:37s;animation-delay:-13s}
+.ambient-orb:nth-child(3){width:clamp(90px,17vw,240px);height:clamp(90px,17vw,240px);left:42%;bottom:2%;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.8),rgba(255,191,151,.34) 54%,transparent 74%);--duration:29s;animation-delay:-8s}
+@keyframes orbFloat{0%{transform:translate3d(-10px,12px,0) rotate(-8deg) scale(.94);border-radius:42% 58% 63% 37% / 44% 42% 58% 56%}50%{transform:translate3d(24px,-22px,0) rotate(9deg) scale(1.08);border-radius:58% 42% 38% 62% / 54% 60% 40% 46%}100%{transform:translate3d(-18px,18px,0) rotate(2deg) scale(.98);border-radius:48% 52% 58% 42% / 38% 48% 52% 62%}}
+.ambient-particle{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),var(--particle-color));box-shadow:0 0 12px var(--particle-glow);opacity:0;animation:particleJourney var(--time) ease-in-out var(--delay) infinite;will-change:transform,opacity}
+.ambient-particle.heart{width:auto;height:auto;background:none;box-shadow:none;border-radius:0;color:var(--particle-color);font-size:var(--size);text-shadow:0 0 12px var(--particle-glow)}
+.ambient-particle.heart:before{content:"♥"}
+@keyframes particleJourney{0%{opacity:0;transform:translate3d(0,24px,0) scale(.55)}15%{opacity:.56}48%{opacity:.3;transform:translate3d(var(--dx),-48px,0) scale(1)}82%{opacity:.5}100%{opacity:0;transform:translate3d(calc(var(--dx) * -0.45),-112px,0) scale(.7)}}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid rgba(160,105,140,.24);border-radius:999px;padding:9px 12px;background:rgba(255,255,255,.58);color:var(--ink);font-size:.78rem;font-weight:800;white-space:nowrap;transition:transform .25s var(--ease),background .3s,border-color .3s,box-shadow .3s}
+.theme-toggle:hover{transform:translateY(-2px);background:rgba(255,255,255,.86);box-shadow:0 8px 20px rgba(120,60,85,.12)}
+.theme-icon{font-size:1rem;line-height:1}
+.card,.quiz-box,.topic,.safeher-visual,.closing,.phone,.ui-card{transition:transform .38s var(--ease),box-shadow .38s,border-color .3s,background-color .35s}
+.card:hover,.persona:hover{transform:translateY(-6px)}
+.card:hover{box-shadow:0 25px 62px rgba(120,60,85,.17),0 0 0 1px rgba(224,69,92,.08)}
+.nav-btn,.flink,.chip,.answer,.check-row,.topic-btn,.primary,.secondary,.nav-cta{transition-timing-function:var(--ease)}
+.primary,.secondary,.nav-cta{position:relative;overflow:hidden;isolation:isolate}
+.primary:after,.nav-cta:after,.secondary:after{content:"";position:absolute;inset:-40% auto -40% -45%;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.34),transparent);transform:skewX(-20deg) translateX(-180%);transition:transform .7s var(--ease);z-index:-1}
+.primary:hover:after,.nav-cta:hover:after,.secondary:hover:after{transform:skewX(-20deg) translateX(520%)}
+.js .reveal{will-change:opacity,transform}
+.js .reveal.is-visible{transition-delay:var(--reveal-delay,0ms)}
+@media(min-width:700px){.grid-2>.reveal:nth-child(2),.grid-3>.reveal:nth-child(2),.grid-4>.reveal:nth-child(2){--reveal-delay:80ms}.grid-3>.reveal:nth-child(3),.grid-4>.reveal:nth-child(3){--reveal-delay:150ms}.grid-4>.reveal:nth-child(4){--reveal-delay:220ms}}
+/* Dark theme changes surfaces and the liquid palette, not the site structure. */
+html[data-theme="dark"]{color-scheme:dark;--bg:#17141d;--bg2:#2b2533;--surface:#26212d;--ink:#f7eff7;--ink2:#c9bdcd;--rose:#f18aa5;--rose-d:#ffadc0;--rose-soft:#49303f;--lilac:#393149;--mint:#294438;--mint-d:#a5dfbb;--line:rgba(255,239,250,.14);--shadow:0 18px 50px rgba(0,0,0,.25);--dream-a:rgba(149,71,112,.32);--dream-b:rgba(102,79,158,.34);--dream-c:rgba(168,102,77,.25);--dream-d:rgba(123,80,144,.28);--glass:rgba(37,30,46,.72);--glass-line:rgba(255,255,255,.12);--ambient-opacity:.75;background-color:#17141d;background-image:linear-gradient(135deg,#17141d 0%,#211b2a 42%,#211d31 72%,#211a20 100%)}
+html[data-theme="dark"] body{color:var(--ink)}
+html[data-theme="dark"] body:before{opacity:.08;mix-blend-mode:screen}
+html[data-theme="dark"] header{background:linear-gradient(110deg,rgba(31,25,38,.9),rgba(43,31,49,.9),rgba(38,30,39,.92));border-bottom-color:rgba(255,173,192,.15)}
+html[data-theme="dark"] nav{background:rgba(42,34,51,.76);border-color:var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 5px 18px rgba(0,0,0,.14)}
+html[data-theme="dark"] .nav-btn{color:var(--ink2)}
+html[data-theme="dark"] .nav-btn:hover,html[data-theme="dark"] .nav-btn[aria-current="page"]{background:rgba(241,138,165,.16);color:#ffc0ce}
+html[data-theme="dark"] .nav-cta,html[data-theme="dark"] .primary{background:linear-gradient(120deg,#8b4567,#684c87);border-color:rgba(255,255,255,.15);color:#fff}
+html[data-theme="dark"] .secondary{border-color:rgba(255,255,255,.35);color:var(--ink)}
+html[data-theme="dark"] .theme-toggle{background:rgba(49,39,59,.86);color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .theme-toggle:hover{background:#40334e}
+html[data-theme="dark"] .tagchip.lt{background:#fff;color:#1B1719;border-color:rgba(27,23,25,.14)}
+html[data-theme="dark"] .card,html[data-theme="dark"] .quiz-box,html[data-theme="dark"] .topic,html[data-theme="dark"] .phone,html[data-theme="dark"] .ui-card{background:var(--surface);border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] .card-tint{background:#49303f}html[data-theme="dark"] .card-lilac{background:#393149}
+html[data-theme="dark"] .card-tint p,html[data-theme="dark"] .card-lilac p,html[data-theme="dark"] .banner p,html[data-theme="dark"] .closing .clock{color:var(--ink2)}
+html[data-theme="dark"] .story-section{background:linear-gradient(135deg,rgba(46,34,53,.72),rgba(39,34,58,.72),rgba(54,38,43,.65))}
+html[data-theme="dark"] .arch{background:linear-gradient(170deg,#513548,#39314e)}
+html[data-theme="dark"] .safeher-visual{background:#292330;border-color:var(--line)}
+html[data-theme="dark"] .banner,html[data-theme="dark"] .closing{background:linear-gradient(125deg,#49303f,#393149);color:var(--ink)}
+html[data-theme="dark"] .banner h2,html[data-theme="dark"] .closing h2{color:var(--ink)}
+html[data-theme="dark"] .banner .primary{background:#f18aa5;color:#241722;border-color:#f18aa5}
+html[data-theme="dark"] .callout,html[data-theme="dark"] .notice{background:#342936;color:var(--ink);border-color:#bd7892}
+html[data-theme="dark"] .marquee{background:rgba(38,33,45,.88)}
+html[data-theme="dark"] .answer,html[data-theme="dark"] .check-row,html[data-theme="dark"] .scenario-options button,html[data-theme="dark"] .rf-btns button,html[data-theme="dark"] input[type="text"],html[data-theme="dark"] textarea,html[data-theme="dark"] select,html[data-theme="dark"] .set-row{background:#302a38;color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .answer:hover,html[data-theme="dark"] .scenario-options button:hover,html[data-theme="dark"] .rf-btns button:hover{background:#49303f}
+html[data-theme="dark"] .phone .screen{background:#211c29}
+html[data-theme="dark"] .bubble,html[data-theme="dark"] .act{background:#302a38;color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .phone-note{background:#f18aa5;color:#241722}
+html[data-theme="dark"] footer{background:linear-gradient(120deg,rgba(48,34,49,.94),rgba(40,34,55,.94),rgba(48,37,43,.94));border-color:var(--line)}
+html[data-theme="dark"] .fcol li,html[data-theme="dark"] .footer-note,html[data-theme="dark"] .muted,html[data-theme="dark"] .lead,html[data-theme="dark"] .section-head p{color:var(--ink2)}
+html[data-theme="dark"] .set-row .tg{background:#66566a}
+html[data-theme="dark"] .chip{background:#302a38;color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .chip[aria-pressed="true"]{background:#f18aa5;color:#241722}
+html[data-theme="dark"] .topic.open{border-color:#bd7892}
+html[data-theme="dark"] .report-tag{background:#49303f;color:#ffc0ce}
+html[data-theme="dark"] .ui-main,.ui-chip.lt{background:var(--surface);color:var(--ink)}
+html[data-theme="dark"] .loader{background:#17141d}
+html[data-theme="dark"] .loader-text{color:var(--ink2)}
+@media(max-width:900px){.theme-toggle{width:100%;justify-content:center;padding:11px 14px}html[data-theme="dark"] nav{background:linear-gradient(145deg,rgba(31,25,38,.99),rgba(43,31,49,.99),rgba(38,30,39,.99))}}
+@media(max-width:620px){.ambient-orb{opacity:.2;filter:blur(4px)}.ambient-particle:nth-child(n+13){display:none}body:after{filter:blur(38px)}.theme-toggle{font-size:.82rem}}
+@media(hover:none){.card:hover,.persona:hover{transform:none}.pocket figure:hover .phone{transform:none}}
+@media(prefers-reduced-motion:reduce){body:after,.ambient-orb,.ambient-particle{animation:none!important}.ambient-layer{display:none}.primary:after,.nav-cta:after,.secondary:after{display:none}.js .reveal{will-change:auto}}
+
 </style>
 </head>
 <body>
+<div class="ambient-layer" id="ambientLayer" aria-hidden="true"><span class="ambient-orb"></span><span class="ambient-orb"></span><span class="ambient-orb"></span></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <symbol id="ic-shield" viewBox="0 0 64 64"><path d="M32 5 55 13v19c0 14-10 23-23 27C19 55 9 46 9 32V13z" fill="#E0455C" stroke="#1B1719" stroke-width="3" stroke-linejoin="round"/><path d="m21 32 8 8 15-16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="ic-lock" viewBox="0 0 64 64"><rect x="12" y="28" width="40" height="28" rx="7" fill="#F5E3A6" stroke="#1B1719" stroke-width="3"/><path d="M20 28v-7a12 12 0 0 1 24 0v7" fill="none" stroke="#1B1719" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="41" r="4" fill="#1B1719"/><path d="M32 43v7" stroke="#1B1719" stroke-width="3.5" stroke-linecap="round"/></symbol>
@@ -510,6 +601,7 @@ footer{padding:48px 0 30px}
    <button class="nav-btn" data-page="toolkit">Safety Toolkit</button>
    <button class="nav-btn" data-page="resources">Get Help</button>
    <button class="nav-btn" data-page="privacy">Privacy</button>
+   <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark mode</span></button>
    <button class="nav-cta" data-page="toolkit">Take the quiz ↗</button>
   </nav>
  </div>
@@ -733,18 +825,15 @@ footer{padding:48px 0 30px}
 
   <div class="section-head reveal" style="margin-top:64px"><p class="eyebrow">Activity 02</p><h2>My privacy check-up</h2><p>Tick the habits you have already reviewed.</p></div>
   <div class="card">
-   <div class="checklist" id="privacyChecklist">
-    <label class="check-row"><input type="checkbox"><span><strong>Account visibility:</strong> I reviewed who can see my posts, stories, and profile details.</span></label>
-    <label class="check-row"><input type="checkbox"><span><strong>Login security:</strong> I use unique passwords and enable multi-factor authentication where available.</span></label>
-    <label class="check-row"><input type="checkbox"><span><strong>Location privacy:</strong> I checked location sharing, photo location tags, and app permissions.</span></label>
-    <label class="check-row"><input type="checkbox"><span><strong>Messages and tags:</strong> I reviewed who can message, tag, mention, or add me to groups.</span></label>
-    <label class="check-row"><input type="checkbox"><span><strong>Personal information:</strong> I avoid posting sensitive details such as IDs, home address, and daily routines publicly.</span></label>
-    <label class="check-row"><input type="checkbox"><span><strong>Recovery options:</strong> My recovery email and phone number are current and protected.</span></label>
-   </div>
+   <div class="checklist" id="privacyChecklist"></div>
    <p class="check-progress" id="checkProgress" aria-live="polite">0 of 6 habits reviewed</p>
    <div class="progress"><span id="checkBar"></span></div>
    <p class="feedback" id="checkMsg" aria-live="polite"></p>
-   <button class="secondary" id="resetChecklist">Reset checklist</button>
+   <div class="hero-actions" style="margin-top:12px">
+    <button class="primary" id="newChecklist">New List ↻</button>
+    <button class="secondary" id="resetChecklist">Reset checklist</button>
+   </div>
+   <p class="small muted" id="randomHabit" aria-live="polite">Select a new list to get a fresh set of digital safety habits to review.</p>
   </div>
 
   <div class="section-head reveal" style="margin-top:64px"><p class="eyebrow">Activity 03</p><h2>What would you do?</h2><p>Read the scenario and choose a thoughtful next step.</p></div>
@@ -806,7 +895,7 @@ footer{padding:48px 0 30px}
    <article class="card reveal"><h3>3. Contact and messages</h3><p>SafeHer does not receive or monitor reports. Use the official support and reporting channels listed on the Get Help page for real concerns.</p><h3>4. Cookies and tracking</h3><p>The website code does not set cookies, load analytics or advertising trackers, or use persistent local storage. It loads no outside fonts, scripts, or images.</p></article>
    <article class="card reveal d1"><h3>5. External websites</h3><p>Links to government agencies and other external websites open in a new tab and are governed by their own privacy policies. Review those policies before submitting information on another website.</p><h3>6. Younger visitors</h3><p>Visitors should avoid sharing identifying or sensitive details online and may ask a trusted adult for help when they are unsure what to do.</p></article>
   </div>
-  <div class="card reveal" style="margin-top:18px"><h3>7. Security measures</h3><ul class="clean"><li>All text entered by visitors is inserted into the page as plain text, never as HTML.</li><li>Interactive quiz and checklist responses are handled in the browser and are not submitted to a server.</li><li>A Content Security Policy blocks external scripts, styles, and form submissions, and external links use <code>noopener noreferrer</code>.</li><li>Entries exist only in page memory and disappear when the page is refreshed or closed.</li></ul><h3 style="margin-top:20px">8. Limitations and updates</h3><p>This front-end educational prototype has no server, database, user accounts, moderation team, or secure case-submission system. If the project is later connected to a server or third-party service, this policy must be reviewed and updated before collecting any personal information, identifying the purpose, lawful basis, retention period, security measures, and a contact point for privacy questions, consistent with the Data Privacy Act of 2012 (RA 10173).</p><p class="small muted"><strong>Last updated:</strong> December 2026 · <strong>Project:</strong> SafeHer – Women's Digital Safety Website</p></div>
+  <div class="card reveal" style="margin-top:18px"><h3>7. Security measures</h3><ul class="clean"><li>All text entered by visitors is inserted into the page as plain text, never as HTML.</li><li>Interactive quiz and checklist responses are handled in the browser and are not submitted to a server.</li><li>A Content Security Policy blocks external scripts, styles, and form submissions, and external links use <code>noopener noreferrer</code>.</li><li>Entries exist only in page memory and disappear when the page is refreshed or closed.</li></ul></div>
  </div>
 </section>
 </main>
@@ -820,7 +909,7 @@ footer{padding:48px 0 30px}
    <div class="fcol"><h4><svg class="ic ic-xs" aria-hidden="true"><use href="#ic-lock"/></svg> Your data</h4><ul><li>Nothing collected</li><li>No cookies or trackers</li><li>Everything stays local</li><li>Never sold or shared</li><li><button class="flink" data-page="privacy">Privacy policy</button></li></ul></div>
    <div class="fcol"><h4><svg class="ic ic-xs" aria-hidden="true"><use href="#ic-heart"/></svg> Help</h4><ul><li><button class="flink" data-page="resources">Emergency: 911</button></li><li><button class="flink" data-page="resources">Police and NBI</button></li><li><button class="flink" data-page="resources">Mental health line</button></li><li><button class="flink" data-page="resources">Get help</button></li><li><button class="flink" data-page="about">About</button></li></ul></div>
   </div>
-  <div class="footer-note"><span>SafeHer is an educational student project. It is not a law-enforcement agency, legal service, counselling service, or emergency-response system. People shown are illustrations, not real individuals.</span><span>© 2026 SafeHer</span></div>
+  <div class="footer-note"><span>SafeHer is an educational student project. It is not a law-enforcement agency, legal service, counselling service, or emergency-response system. People shown are illustrations, not real individuals.</span><span>© 2026 SafeHer - BSIT-4D G9</span></div>
  </div>
 </footer>
 
@@ -828,6 +917,53 @@ footer{padding:48px 0 30px}
 "use strict";
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = id => document.getElementById(id);
+
+
+/* ---------- Accessible theme toggle ---------- */
+(function(){
+  const root = document.documentElement, toggle = $("themeToggle");
+  if(!toggle) return;
+  function apply(theme){
+    const dark = theme === "dark";
+    root.dataset.theme = dark ? "dark" : "light";
+    toggle.setAttribute("aria-pressed", String(dark));
+    toggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    const icon = toggle.querySelector(".theme-icon"), label = toggle.querySelector(".theme-label");
+    if(icon) icon.textContent = dark ? "☀" : "☾";
+    if(label) label.textContent = dark ? "Light mode" : "Dark mode";
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.setAttribute("content", dark ? "#17141d" : "#FFF4F5");
+  }
+  // Always start in light mode when the website is opened.
+  apply("light");
+  toggle.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    apply(next);
+  });
+})();
+
+/* ---------- Ambient floating particles (decorative, pointer-safe) ---------- */
+(function(){
+  const layer = $("ambientLayer");
+  if(!layer || reduceMotion || window.matchMedia("(max-width: 620px)").matches) return;
+  const count = window.matchMedia("(max-width: 900px)").matches ? 12 : 20;
+  const palette = ["rgba(242,139,169,.8)","rgba(177,153,226,.8)","rgba(255,194,157,.8)"];
+  for(let i=0;i<count;i++){
+    const el = document.createElement("span");
+    const heart = i % 9 === 4;
+    el.className = "ambient-particle" + (heart ? " heart" : "");
+    el.style.setProperty("--x", (4 + Math.random()*92).toFixed(1) + "%");
+    el.style.setProperty("--y", (18 + Math.random()*76).toFixed(1) + "%");
+    el.style.setProperty("--size", heart ? (8 + Math.random()*6).toFixed(0) + "px" : (3 + Math.random()*5).toFixed(1) + "px");
+    el.style.setProperty("--time", (17 + Math.random()*19).toFixed(1) + "s");
+    el.style.setProperty("--delay", (-Math.random()*28).toFixed(1) + "s");
+    el.style.setProperty("--dx", (-42 + Math.random()*84).toFixed(0) + "px");
+    const c = palette[i % palette.length];
+    el.style.setProperty("--particle-color", c);
+    el.style.setProperty("--particle-glow", c.replace(/\.8\)/, ".34)"));
+    layer.append(el);
+  }
+})();
 
 /* ---------- Loader ---------- */
 (function(){
@@ -1114,15 +1250,75 @@ nextButton.addEventListener("click", () => {
 startQuiz();
 
 /* ---------- Checklist ---------- */
-const checks = [...document.querySelectorAll('#privacyChecklist input[type="checkbox"]')];
+const checklistPool = [
+  ["Account visibility", "I reviewed who can see my posts, stories, and profile details."],
+  ["Login security", "I use unique passwords and enable multi-factor authentication where available."],
+  ["Location privacy", "I checked location sharing, photo location tags, and app permissions."],
+  ["Messages and tags", "I reviewed who can message, tag, mention, or add me to groups."],
+  ["Personal information", "I avoid posting sensitive details such as IDs, home address, and daily routines publicly."],
+  ["Recovery options", "My recovery email and phone number are current and protected."],
+  ["Friend requests", "I verify unfamiliar friend or follow requests before accepting them."],
+  ["Impersonation", "I know how to report accounts pretending to be me or someone I know."],
+  ["Suspicious links", "I check unexpected links before opening them, even when they come from familiar accounts."],
+  ["Online harassment", "I know how to mute, block, and report accounts that harass or threaten me."],
+  ["Evidence records", "If I experience harassment, I know how to preserve relevant messages or screenshots safely."],
+  ["Privacy settings", "I check the privacy settings of the social media apps and websites I use."],
+  ["Public Wi-Fi", "I avoid accessing sensitive accounts on unfamiliar public networks when possible."],
+  ["App permissions", "I review which apps can access my camera, microphone, contacts, and photos."],
+  ["Photo sharing", "I check photos for private details, visible addresses, school names, or location clues before posting."],
+  ["Daily routines", "I avoid sharing real-time updates that reveal when I am away from home or where I regularly go."],
+  ["Two-step verification", "I enable two-step verification on important accounts whenever it is available."],
+  ["Session activity", "I review logged-in devices and sign out of sessions I do not recognize."],
+  ["Account recovery scams", "I never share verification codes or password-reset links with anyone."],
+  ["Tag approval", "I enable review of posts or photos I am tagged in, when the platform offers it."],
+  ["Unknown contacts", "I avoid sharing personal details with people whose identity I have not verified."],
+  ["Stalking concerns", "I review location-sharing features and remove access I no longer want to allow."],
+  ["Connected apps", "I remove third-party apps and website connections that I no longer use or trust."],
+  ["Support options", "I know where to find trusted support or report channels if online behavior makes me feel unsafe."]
+];
+let checks = [];
+let previousChecklist = [];
 function updateChecklist(){
   const n = checks.filter(c => c.checked).length;
   $("checkProgress").textContent = n + " of " + checks.length + " habits reviewed";
   $("checkBar").style.width = (n / checks.length * 100) + "%";
-  $("checkMsg").textContent = n === checks.length ? "✓ Nice. Revisit this every few months, because settings and apps change." : "";
+  $("checkMsg").textContent = n === checks.length ? "✓ Nice. Revisit these habits every few months, because settings and apps change." : "";
 }
-checks.forEach(c => c.addEventListener("change", updateChecklist));
-$("resetChecklist").addEventListener("click", () => { checks.forEach(c => c.checked = false); updateChecklist(); });
+function renderChecklist(items){
+  const container = $("privacyChecklist");
+  container.replaceChildren();
+  items.forEach(([title, description]) => {
+    const label = document.createElement("label");
+    label.className = "check-row";
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    const span = document.createElement("span");
+    const strong = document.createElement("strong");
+    strong.textContent = title + ": ";
+    span.append(strong, document.createTextNode(description));
+    label.append(input, span);
+    container.append(label);
+  });
+  checks = [...container.querySelectorAll('input[type="checkbox"]')];
+  checks.forEach(c => c.addEventListener("change", updateChecklist));
+  updateChecklist();
+}
+function createNewChecklist(){
+  let next = shuffle(checklistPool).slice(0, 6);
+  while(previousChecklist.length && next.every(item => previousChecklist.includes(item))){
+    next = shuffle(checklistPool).slice(0, 6);
+  }
+  previousChecklist = next;
+  renderChecklist(next);
+  $("randomHabit").textContent = "";
+}
+createNewChecklist();
+$("newChecklist").addEventListener("click", createNewChecklist);
+$("resetChecklist").addEventListener("click", () => {
+  checks.forEach(c => c.checked = false);
+  $("randomHabit").textContent = "Checklist reset. Review the habits above and tick the ones you have checked.";
+  updateChecklist();
+});
 
 /* ---------- Scenarios ---------- */
 const scenarios = [
