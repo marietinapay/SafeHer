@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; frame-src https://www.youtube.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="SafeHer helps women and girls  learn about online harassment, cyberstalking, digital privacy, and safer ways to seek help.">
 <meta name="theme-color" content="#FFF4F5">
 <title>SafeHer | Your Digital Space. Your Rules.</title>
@@ -563,10 +563,46 @@ html[data-theme="dark"] .loader-text{color:var(--ink2)}
 @media(hover:none){.card:hover,.persona:hover{transform:none}.pocket figure:hover .phone{transform:none}}
 @media(prefers-reduced-motion:reduce){body:after,.ambient-orb,.ambient-particle{animation:none!important}.ambient-layer{display:none}.primary:after,.nav-cta:after,.secondary:after{display:none}.js .reveal{will-change:auto}}
 
+
+/* Site-wide cursor-reactive dot field */
+#globalDotField{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+header{z-index:100}
+main,footer{position:relative;z-index:2}
+@media(hover:none){#globalDotField{display:none}}
+.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.video-card{overflow:hidden}
+.video-frame{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#211c29;margin-bottom:16px}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-card h3{margin-bottom:8px}
+.video-card p{margin-bottom:0}
+@media(max-width:700px){.video-grid{grid-template-columns:1fr}}
+.detective-list{display:grid;gap:10px;margin:18px 0}
+.detective-choice{display:flex;align-items:flex-start;gap:12px;padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:var(--bg);font-weight:650;cursor:pointer}
+.detective-choice input{width:20px;height:20px;accent-color:var(--rose-d);flex:0 0 auto;margin-top:3px}
+.detective-choice.correct-pick{background:var(--mint);border-color:var(--mint-d)}
+.detective-choice.missed-pick{outline:2px solid var(--rose-d);outline-offset:2px}
+.detective-feedback{min-height:28px;font-weight:700;margin:12px 0}
+.print-status{display:none}
+#printChecklist{white-space:nowrap}
+@media print{
+ @page{size:A4 portrait;margin:6mm}
+ html,body{width:100%!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#fff!important}
+ body *{visibility:hidden!important}
+ #toolkit.active #privacyPrintArea,#toolkit.active #privacyPrintArea *{visibility:visible!important}
+ #toolkit.active #privacyPrintArea{display:block!important;position:absolute!important;left:0!important;top:0!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important;color:#111!important;font-size:8pt!important;line-height:1.12!important}
+ #privacyPrintArea .checklist{display:grid!important;grid-template-columns:1fr 1fr!important;gap:3px 7px!important;margin:4px 0!important}
+ #privacyPrintArea .check-row{display:flex!important;align-items:flex-start!important;break-inside:avoid!important;page-break-inside:avoid!important;min-height:0!important;margin:0!important;background:#fff!important;color:#111!important;border:1px solid #bbb!important;border-radius:4px!important;padding:4px 5px!important;font-size:7.5pt!important;line-height:1.12!important}
+ #privacyPrintArea .check-row input{display:none!important}
+ #privacyPrintArea .print-status{display:inline-block!important;margin-left:4px!important;font-size:7pt!important;font-weight:700!important;color:#222!important;white-space:nowrap!important}
+ #privacyPrintArea .print-only-title{display:block!important;font-size:13pt!important;line-height:1.15!important;margin:0 0 5px!important}
+ #privacyPrintArea .print-controls,#privacyPrintArea .check-progress,#privacyPrintArea .progress,#privacyPrintArea #checkMsg,#privacyPrintArea #randomHabit{display:none!important}
+}
+
 </style>
 </head>
 <body>
 <div class="ambient-layer" id="ambientLayer" aria-hidden="true"><span class="ambient-orb"></span><span class="ambient-orb"></span><span class="ambient-orb"></span></div>
+<canvas id="globalDotField" aria-hidden="true"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <symbol id="ic-shield" viewBox="0 0 64 64"><path d="M32 5 55 13v19c0 14-10 23-23 27C19 55 9 46 9 32V13z" fill="#E0455C" stroke="#1B1719" stroke-width="3" stroke-linejoin="round"/><path d="m21 32 8 8 15-16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="ic-lock" viewBox="0 0 64 64"><rect x="12" y="28" width="40" height="28" rx="7" fill="#F5E3A6" stroke="#1B1719" stroke-width="3"/><path d="M20 28v-7a12 12 0 0 1 24 0v7" fill="none" stroke="#1B1719" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="41" r="4" fill="#1B1719"/><path d="M32 43v7" stroke="#1B1719" stroke-width="3.5" stroke-linecap="round"/></symbol>
@@ -599,8 +635,8 @@ html[data-theme="dark"] .loader-text{color:var(--ink2)}
    <button class="nav-btn" data-page="about">About</button>
    <button class="nav-btn" data-page="learn">Learn</button>
    <button class="nav-btn" data-page="toolkit">Safety Toolkit</button>
-   <button class="nav-btn" data-page="resources">Get Help</button>
    <button class="nav-btn" data-page="privacy">Privacy</button>
+   <button class="nav-btn" data-page="resources">Get Help</button>
    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark mode</span></button>
    <button class="nav-cta" data-page="toolkit">Take the quiz ↗</button>
   </nav>
@@ -790,6 +826,21 @@ html[data-theme="dark"] .loader-text{color:var(--ink2)}
   </div>
  </div>
 
+ <div class="container section" style="padding-top:24px">
+  <div class="section-head reveal"><p class="eyebrow">Watch and learn</p><h2>Short videos about staying safe online.</h2></div>
+  <div class="video-grid">
+   <article class="card video-card reveal">
+    <div class="video-frame"><iframe src="https://www.youtube.com/embed/HxySrSbSY7o" title="Being Safe on the Internet" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    <p class="kicker">Video 01 · Online safety</p><h3>Being Safe on the Internet</h3><p>Learn simple ways to stay safer online, think carefully before sharing information, and respond appropriately to unwanted or uncomfortable online contact.</p>
+   </article>
+   <article class="card video-card reveal d1">
+    <div class="video-frame"><iframe src="https://www.youtube.com/embed/Qu7Pawz6Jt4" title="Staying Safe Online" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    <p class="kicker">Video 02 · Online awareness</p><h3>How Technology Fuels Violence Against Women</h3><p>Technology facilitated violence against women is rising, with growing reports of online harassment, cyberstalking and image based abuse. Social media platforms and messaging apps are also often used to intimidate, threaten or silence women.</p>
+   </article>
+  </div>
+  <p class="small muted" style="margin-top:14px">If a video does not play inside the page, use its YouTube link: <a href="https://www.youtube.com/watch?v=HxySrSbSY7o" target="_blank" rel="noopener noreferrer">Video 01</a> · <a href="https://www.youtube.com/watch?v=Qu7Pawz6Jt4" target="_blank" rel="noopener noreferrer">Video 02</a>.</p>
+ </div>
+
  <div class="container section" style="padding-top:20px">
   <div class="section-head reveal"><p class="eyebrow">Know the law</p><h2>Philippine laws connected to digital safety</h2></div>
   <div class="grid-2">
@@ -824,16 +875,17 @@ html[data-theme="dark"] .loader-text{color:var(--ink2)}
   </div>
 
   <div class="section-head reveal" style="margin-top:64px"><p class="eyebrow">Activity 02</p><h2>My privacy check-up</h2><p>Tick the habits you have already reviewed.</p></div>
-  <div class="card">
+  <div class="card" id="privacyPrintArea">
+   <h3 class="print-only-title" style="display:none">SafeHer — Digital Privacy Check-up</h3>
    <div class="checklist" id="privacyChecklist"></div>
-   <p class="check-progress" id="checkProgress" aria-live="polite">0 of 6 habits reviewed</p>
+   <p class="check-progress" id="checkProgress" aria-live="polite">0 of 10 habits reviewed</p>
    <div class="progress"><span id="checkBar"></span></div>
    <p class="feedback" id="checkMsg" aria-live="polite"></p>
-   <div class="hero-actions" style="margin-top:12px">
+   <div class="hero-actions print-controls" style="margin-top:12px">
     <button class="primary" id="newChecklist">New List ↻</button>
     <button class="secondary" id="resetChecklist">Reset checklist</button>
+    <button class="secondary" id="printChecklist" type="button">Print Checklist ⎙</button>
    </div>
-   <p class="small muted" id="randomHabit" aria-live="polite">Select a new list to get a fresh set of digital safety habits to review.</p>
   </div>
 
   <div class="section-head reveal" style="margin-top:64px"><p class="eyebrow">Activity 03</p><h2>What would you do?</h2><p>Read the scenario and choose a thoughtful next step.</p></div>
@@ -851,6 +903,21 @@ html[data-theme="dark"] .loader-text{color:var(--ink2)}
    <div class="rf-btns" id="rfBtns"><button data-ans="flag">🚩 Red flag</button><button data-ans="fine">✓ Fine</button></div>
    <p class="feedback" id="rfFeedback" aria-live="polite"></p>
    <button class="primary" id="rfNext" disabled>Next →</button>
+  </div>
+
+  <div class="section-head reveal" style="margin-top:64px"><p class="eyebrow">Activity 05</p><h2>Privacy detective: spot the oversharing.</h2><p>Review this sample social profile. Select the details that should <b>NOT</b> be publicly visible, then check your choices.</p></div>
+  <div class="card" id="privacyDetective">
+   <div class="row" style="align-items:center;gap:14px;flex-wrap:wrap"><div class="card-icon" aria-hidden="true">🔎</div><div><p class="kicker" style="margin-bottom:4px">Sample profile · fictional person</p><h3 style="margin:0" id="detectiveProfileName">Mika’s public profile</h3></div></div>
+   <div class="detective-list" id="detectiveChoices">
+    <label class="detective-choice"><input type="checkbox" data-risk="false"><span><strong>Favorite music:</strong> Pop and indie playlists</span></label>
+    <label class="detective-choice"><input type="checkbox" data-risk="true"><span><strong>Home address:</strong> Full house and street address</span></label>
+    <label class="detective-choice"><input type="checkbox" data-risk="true"><span><strong>Daily schedule:</strong> Exact time the person leaves home and returns</span></label>
+    <label class="detective-choice"><input type="checkbox" data-risk="false"><span><strong>Creative hobby:</strong> Drawing and digital art</span></label>
+    <label class="detective-choice"><input type="checkbox" data-risk="true"><span><strong>Live location:</strong> Current location shared with everyone</span></label>
+    <label class="detective-choice"><input type="checkbox" data-risk="true"><span><strong>Personal phone number:</strong> Visible to all profile visitors</span></label>
+   </div>
+   <div class="hero-actions" style="margin-top:12px"><button class="primary" id="checkDetective">Check my choices</button><button class="secondary" id="resetDetective">Try again ↻</button></div>
+   <p class="detective-feedback" id="detectiveFeedback" aria-live="polite"></p>
   </div>
  </div>
 </section>
@@ -1093,6 +1160,35 @@ function stickerIcon(id, cls){
   hero.addEventListener("pointerleave", () => { cancelAnimationFrame(raf); raf = 0; mx = my = tx = ty = -999; hero.style.setProperty("--mx", 0); hero.style.setProperty("--my", 0); draw(); });
 })();
 
+/* ---------- Site-wide cursor-reactive dot field ---------- */
+(function(){
+ const canvas=$("globalDotField");if(!canvas)return;
+ const ctx=canvas.getContext("2d");
+ let width=0,height=0,dpr=1,px=-1000,py=-1000,targetX=-1000,targetY=-1000,frame=0;
+ const spacing=34,radius=155;
+ function resize(){
+  dpr=Math.min(window.devicePixelRatio||1,2);width=innerWidth;height=innerHeight;
+  canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);draw();
+ }
+ function draw(){
+  ctx.clearRect(0,0,width,height);
+  for(let y=spacing/2;y<height;y+=spacing)for(let x=spacing/2;x<width;x+=spacing){
+   const distance=Math.hypot(x-px,y-py),strength=distance<radius?1-distance/radius:0;
+   ctx.beginPath();ctx.arc(x,y,1.05+strength*3.2,0,Math.PI*2);
+   ctx.fillStyle=strength>0?"rgba(224,69,92,"+(.10+strength*.42)+")":"rgba(125,91,115,.10)";ctx.fill();
+  }
+ }
+ function animate(){
+  px+=(targetX-px)*.18;py+=(targetY-py)*.18;draw();
+  if(Math.abs(targetX-px)>.5||Math.abs(targetY-py)>.5)frame=requestAnimationFrame(animate);else frame=0;
+ }
+ resize();addEventListener("resize",resize,{passive:true});
+ if(reduceMotion||matchMedia("(hover:none)").matches)return;
+ addEventListener("pointermove",e=>{targetX=e.clientX;targetY=e.clientY;if(!frame)frame=requestAnimationFrame(animate);},{passive:true});
+ addEventListener("pointerleave",()=>{targetX=-1000;targetY=-1000;if(!frame)frame=requestAnimationFrame(animate);});
+})();
+
 /* ---------- Reveals + counters ---------- */
 const revealEls = document.querySelectorAll(".reveal");
 if("IntersectionObserver" in window){
@@ -1251,73 +1347,137 @@ startQuiz();
 
 /* ---------- Checklist ---------- */
 const checklistPool = [
-  ["Account visibility", "I reviewed who can see my posts, stories, and profile details."],
-  ["Login security", "I use unique passwords and enable multi-factor authentication where available."],
-  ["Location privacy", "I checked location sharing, photo location tags, and app permissions."],
-  ["Messages and tags", "I reviewed who can message, tag, mention, or add me to groups."],
-  ["Personal information", "I avoid posting sensitive details such as IDs, home address, and daily routines publicly."],
-  ["Recovery options", "My recovery email and phone number are current and protected."],
-  ["Friend requests", "I verify unfamiliar friend or follow requests before accepting them."],
-  ["Impersonation", "I know how to report accounts pretending to be me or someone I know."],
-  ["Suspicious links", "I check unexpected links before opening them, even when they come from familiar accounts."],
-  ["Online harassment", "I know how to mute, block, and report accounts that harass or threaten me."],
-  ["Evidence records", "If I experience harassment, I know how to preserve relevant messages or screenshots safely."],
-  ["Privacy settings", "I check the privacy settings of the social media apps and websites I use."],
-  ["Public Wi-Fi", "I avoid accessing sensitive accounts on unfamiliar public networks when possible."],
-  ["App permissions", "I review which apps can access my camera, microphone, contacts, and photos."],
-  ["Photo sharing", "I check photos for private details, visible addresses, school names, or location clues before posting."],
-  ["Daily routines", "I avoid sharing real-time updates that reveal when I am away from home or where I regularly go."],
-  ["Two-step verification", "I enable two-step verification on important accounts whenever it is available."],
-  ["Session activity", "I review logged-in devices and sign out of sessions I do not recognize."],
-  ["Account recovery scams", "I never share verification codes or password-reset links with anyone."],
-  ["Tag approval", "I enable review of posts or photos I am tagged in, when the platform offers it."],
-  ["Unknown contacts", "I avoid sharing personal details with people whose identity I have not verified."],
-  ["Stalking concerns", "I review location-sharing features and remove access I no longer want to allow."],
-  ["Connected apps", "I remove third-party apps and website connections that I no longer use or trust."],
-  ["Support options", "I know where to find trusted support or report channels if online behavior makes me feel unsafe."]
+ ["Account visibility","I reviewed who can see my posts, stories, and profile details."],
+ ["Login security","I use unique passwords and enable multi-factor authentication where available."],
+ ["Location privacy","I checked location sharing, photo location tags, and app permissions."],
+ ["Messages and tags","I reviewed who can message, tag, mention, or add me to groups."],
+ ["Personal information","I avoid posting sensitive details such as IDs, home address, and daily routines publicly."],
+ ["Recovery options","My recovery email and phone number are current and protected."],
+ ["Friend requests","I verify unfamiliar friend or follow requests before accepting them."],
+ ["Impersonation","I know how to report accounts pretending to be me or someone I know."],
+ ["Suspicious links","I check unexpected links before opening them, even when they come from familiar accounts."],
+ ["Online harassment","I know how to mute, block, and report accounts that harass or threaten me."],
+ ["Evidence records","If I experience harassment, I know how to preserve relevant messages or screenshots safely."],
+ ["Privacy settings","I check the privacy settings of the social media apps and websites I use."],
+ ["Public Wi-Fi","I avoid accessing sensitive accounts on unfamiliar public networks when possible."],
+ ["App permissions","I review which apps can access my camera, microphone, contacts, and photos."],
+ ["Photo sharing","I check photos for private details, visible addresses, school names, or location clues before posting."],
+ ["Daily routines","I avoid sharing real-time updates that reveal when I am away from home or where I regularly go."],
+ ["Two-step verification","I enable two-step verification on important accounts whenever it is available."],
+ ["Session activity","I review logged-in devices and sign out of sessions I do not recognize."],
+ ["Account recovery scams","I never share verification codes or password-reset links with anyone."],
+ ["Tag approval","I enable review of posts or photos I am tagged in, when the platform offers it."],
+ ["Unknown contacts","I avoid sharing personal details with people whose identity I have not verified."],
+ ["Stalking concerns","I review location-sharing features and remove access I no longer want to allow."],
+ ["Connected apps","I remove third-party apps and website connections that I no longer use or trust."],
+ ["Support options","I know where to find trusted support or report channels if online behavior makes me feel unsafe."],
+ ["Profile details","I limit personal details in my bio, including school, workplace, and contact information."],
+ ["Search visibility","I review whether my profile or posts can be found by people outside my contacts."],
+ ["Old posts","I revisit older public posts that may reveal information I no longer want to share."],
+ ["Photo backgrounds","I check the background of photos for documents, house numbers, or identifying clues."],
+ ["Shared albums","I review who can view or contribute to shared photo albums and folders."],
+ ["Device lock","I use a screen lock on my phone, tablet, and computer."],
+ ["Software updates","I keep my device, browser, and apps updated when updates are available."],
+ ["Login alerts","I turn on account alerts for unfamiliar sign-ins when the service offers them."],
+ ["Password reset","I know how to use the official account-recovery process if I lose access."],
+ ["Public comments","I avoid replying to comments that pressure me to reveal private details."],
+ ["Group chats","I review who can add me to group chats and leave groups that make me uncomfortable."],
+ ["Video calls","I check what is visible behind me before joining a video call."],
+ ["Screen sharing","I close private tabs and notifications before sharing my screen."],
+ ["Cloud backups","I review which accounts and devices can access my backed-up photos and files."],
+ ["Shared devices","I sign out of personal accounts when using a shared or public device."],
+ ["Browser privacy","I review site permissions for location, camera, microphone, and notifications."],
+ ["Scam awareness","I pause and verify unexpected requests for money, codes, or personal information."],
+ ["Account contacts","I check that recovery contacts and trusted devices are still familiar."],
+ ["Consent before posting","I ask permission before posting identifiable photos or details about someone else."],
+ ["Private messages","I avoid forwarding another person's private messages without permission."],
+ ["Block list","I review blocked or restricted accounts and adjust the list when needed."],
+ ["Report options","I know how to find the platform's official report option for harassment or impersonation."],
+ ["Trusted support","I can identify a trusted person or official service to contact if I need help."],
+ ["Data sharing","I check why an app or website needs information before submitting it."],
+ ["Public profile review","I view my profile as a visitor would and remove details I do not want public."],
+ ["Privacy reminders","I revisit important privacy settings after an app update or account change."]
 ];
 let checks = [];
 let previousChecklist = [];
 function updateChecklist(){
-  const n = checks.filter(c => c.checked).length;
-  $("checkProgress").textContent = n + " of " + checks.length + " habits reviewed";
-  $("checkBar").style.width = (n / checks.length * 100) + "%";
-  $("checkMsg").textContent = n === checks.length ? "✓ Nice. Revisit these habits every few months, because settings and apps change." : "";
+ const n=checks.filter(c=>c.checked).length;
+ $("checkProgress").textContent=n+" of "+checks.length+" habits reviewed";
+ $("checkBar").style.width=(n/checks.length*100)+"%";
+ $("checkMsg").textContent=n===checks.length?"✓ Nice. Revisit these habits every few months, because settings and apps change.":"";
+ checks.forEach(input=>{
+  const status=input.closest(".check-row")?.querySelector(".print-status");
+  if(status) status.textContent=input.checked?"☑ Checked":"☐ Not checked";
+ });
 }
 function renderChecklist(items){
-  const container = $("privacyChecklist");
-  container.replaceChildren();
-  items.forEach(([title, description]) => {
-    const label = document.createElement("label");
-    label.className = "check-row";
-    const input = document.createElement("input");
-    input.type = "checkbox";
-    const span = document.createElement("span");
-    const strong = document.createElement("strong");
-    strong.textContent = title + ": ";
-    span.append(strong, document.createTextNode(description));
-    label.append(input, span);
-    container.append(label);
-  });
-  checks = [...container.querySelectorAll('input[type="checkbox"]')];
-  checks.forEach(c => c.addEventListener("change", updateChecklist));
-  updateChecklist();
+ const container=$("privacyChecklist");container.replaceChildren();
+ items.forEach(([title,description])=>{
+  const label=document.createElement("label");label.className="check-row";
+  const input=document.createElement("input");input.type="checkbox";
+  const span=document.createElement("span");span.className="habit-text";const strong=document.createElement("strong");
+  strong.textContent=title+": ";span.append(strong,document.createTextNode(description));
+  const status=document.createElement("small");status.className="print-status";status.textContent="☐ Not checked";
+  label.append(input,span,status);container.append(label);
+ });
+ checks=[...container.querySelectorAll('input[type="checkbox"]')];
+ checks.forEach(c=>c.addEventListener("change",updateChecklist));updateChecklist();
 }
 function createNewChecklist(){
-  let next = shuffle(checklistPool).slice(0, 6);
-  while(previousChecklist.length && next.every(item => previousChecklist.includes(item))){
-    next = shuffle(checklistPool).slice(0, 6);
-  }
-  previousChecklist = next;
-  renderChecklist(next);
-  $("randomHabit").textContent = "";
+ let next=shuffle(checklistPool).slice(0,10);
+ while(previousChecklist.length&&next.every(item=>previousChecklist.includes(item))) next=shuffle(checklistPool).slice(0,10);
+ previousChecklist=next;renderChecklist(next);
+
 }
 createNewChecklist();
-$("newChecklist").addEventListener("click", createNewChecklist);
-$("resetChecklist").addEventListener("click", () => {
-  checks.forEach(c => c.checked = false);
-  $("randomHabit").textContent = "Checklist reset. Review the habits above and tick the ones you have checked.";
-  updateChecklist();
+$("newChecklist").addEventListener("click",createNewChecklist);
+$("resetChecklist").addEventListener("click",()=>{
+ checks.forEach(c=>c.checked=false);
+
+ updateChecklist();
+});
+function escapePrintText(value){
+ return String(value).replace(/[&<>"']/g, char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+}
+$("printChecklist").addEventListener("click",()=>{
+ const rows = [...$("privacyChecklist").querySelectorAll(".check-row")].map(row=>{
+   const label = row.querySelector(".habit-text")?.innerText || row.querySelector("span")?.innerText || row.innerText || "";
+   const input = row.querySelector("input[type=checkbox]");
+   const status = input?.checked ? "☑ Checked" : "☐ Not checked";
+   return `<div class="item"><span class="habit">${escapePrintText(label)}</span><span class="status">${status}</span></div>`;
+ }).join("");
+ const printWindow = window.open("", "_blank", "width=900,height=700");
+ if(!printWindow){
+   alert("Please allow pop-ups for this file so the checklist print preview can open.");
+   return;
+ }
+ printWindow.document.open();
+ printWindow.document.write(`<!doctype html>
+ <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>SafeHer — Digital Privacy Check-up</title>
+ <style>
+ @page{size:A4 portrait;margin:12mm}
+ *{box-sizing:border-box}
+ html,body{margin:0;padding:0;background:#fff;color:#171717;font-family:Arial,Helvetica,sans-serif}
+ body{padding:0}
+ h1{font-family:Georgia,serif;font-size:20pt;font-weight:400;margin:0 0 12px}
+ .meta{font-size:8pt;color:#555;margin-bottom:8px}
+ .checklist{display:grid;grid-template-columns:1fr;gap:6px;align-items:start}
+ .item{display:flex;align-items:flex-start;justify-content:space-between;gap:7px;border:1px solid #aaa;border-radius:8px;padding:6px 8px;break-inside:avoid;page-break-inside:avoid;min-width:0}
+ .habit{font-size:8.5pt;line-height:1.22;font-weight:600;overflow-wrap:anywhere}
+ .status{font-size:7.5pt;font-weight:700;white-space:nowrap;flex:0 0 auto}
+ .footer{font-size:8pt;color:#666;margin-top:12px}
+ @media screen{body{max-width:210mm;min-height:297mm;margin:18px auto;padding:16mm;box-shadow:0 1px 8px #bbb}.toolbar{position:sticky;top:0;display:flex;justify-content:flex-end;gap:8px;background:#fff;padding:10px 0}.toolbar button{border:0;border-radius:20px;padding:10px 18px;background:#25202a;color:#fff;font-weight:700;cursor:pointer}}
+ @media print{.toolbar{display:none!important}body{padding:0}}
+ </style></head><body>
+ 
+ <div class="meta">SafeHer | Your Digital Space. Your Rules.</div>
+ <h1>SafeHer — Digital Privacy Check-up</h1>
+ <div class="checklist">${rows}</div>
+ <p class="footer">Checklist status reflects the selections made on the SafeHer page.</p>
+ <script>window.addEventListener("load",()=>setTimeout(()=>{window.focus();window.print();},250));<\/script>
+ </body></html>`);
+ printWindow.document.close();
 });
 
 /* ---------- Scenarios ---------- */
@@ -1420,6 +1580,60 @@ rfNext.addEventListener("click", () => {
   rfNext.textContent = "Play again ↻"; rfDone = true;
 });
 rfStart();
+
+/* ---------- Privacy detective activity ---------- */
+(function(){
+ const root=$("privacyDetective");if(!root)return;
+ const choicesEl=$("detectiveChoices"),feedback=$("detectiveFeedback");
+ const profileSets=[
+  {name:"Mika’s public profile",items:[["Favorite music","Pop and indie playlists",false],["Home address","Full house and street address",true],["Daily schedule","Exact time the person leaves home and returns",true],["Creative hobby","Drawing and digital art",false],["Live location","Current location shared with everyone",true],["Personal phone number","Visible to all profile visitors",true]]},
+  {name:"Ari’s social profile",items:[["School details","Exact school name, section, and classroom",true],["Favorite book","A fantasy novel series",false],["Weekend routine","Usual time and place visited every Saturday",true],["Pet photo","A picture of a pet without location details",false],["Private email","Personal email displayed publicly",true],["Favorite sport","Enjoys playing badminton",false]]},
+  {name:"Leah’s creator page",items:[["Art portfolio","Drawings shared for public viewing",false],["Workplace location","Exact building and usual shift hours",true],["Account recovery answer","A public answer to a security question",true],["Favorite movie genre","Science fiction and comedy",false],["Live travel update","Post showing they are currently away from home",true],["Favorite color","Purple and blue",false]]},
+  {name:"Nina’s gaming profile",items:[["Gaming username","A nickname not linked to real identity",false],["Home landmark","A photo clearly showing the house entrance",true],["Daily online schedule","Exact times they are usually home alone",true],["Favorite game","A popular multiplayer game",false],["Login code","A one-time verification code in a public post",true],["Favorite character","A character from a game they enjoy",false]]},
+  {name:"Sam’s photo profile",items:[["Public event photo","A group photo from a public community event",false],["Photo location data","An image revealing the exact home location",true],["Daily commute","Exact route and time they travel alone",true],["Favorite food","Enjoys making pasta dishes",false],["Personal ID","A clear photo of an ID card",true],["Creative interest","Likes taking landscape photographs",false]]},
+  {name:"Bea’s student profile",items:[["Study interest","Interested in science and technology",false],["Class timetable","A complete timetable with room numbers",true],["Emergency contact","A family member’s private phone number",true],["Favorite subject","Enjoys learning history",false],["Current location","Live location visible to all followers",true],["School project","A general description of a class project",false]]},
+  {name:"Elle’s public account",items:[["Favorite music","A playlist of favorite songs",false],["Personal email","Private email used for account recovery",true],["Vacation dates","Exact dates the household will be empty",true],["Drawing hobby","A sample of original artwork",false],["Password hint","A hint that reveals part of a password",true],["Favorite movie","A movie they enjoy watching",false]]},
+  {name:"Joy’s community profile",items:[["Community interest","Volunteers for a public clean-up event",false],["Home directions","Directions to the exact home address",true],["Real-time check-in","A live check-in at a private location",true],["Favorite activity","Enjoys reading and cycling",false],["Personal number","A mobile number open to everyone",true],["Public poster","A poster for an open community event",false]]},
+  {name:"Rae’s travel profile",items:[["Scenery photo","A landscape photo without location metadata",false],["Hotel room details","Room number and current hotel location",true],["Travel dates","Exact dates no one will be home",true],["Favorite destination","A country they hope to visit",false],["Boarding pass","A photo showing booking and identity details",true],["Travel hobby","Enjoys learning about different cultures",false]]},
+  {name:"Toni’s messaging profile",items:[["Favorite emoji","A set of favorite emojis",false],["Verification code","A one-time code sent by the platform",true],["Private group link","An invite link to a private support group",true],["Favorite podcast","A podcast they listen to",false],["Home Wi-Fi details","Network name and password posted publicly",true],["Reading interest","Enjoys mystery novels",false]]},
+  {name:"Kim’s public page",items:[["Volunteer interest","Interested in helping at community events",false],["Childhood address","The exact address of a former home",true],["Routine location","A regular place and time they can be found alone",true],["Favorite recipe","A recipe they like to cook",false],["Personal document","A photo of a document with identifying numbers",true],["Art interest","Enjoys painting landscapes",false]]},
+  {name:"Alex’s profile",items:[["Favorite subject","Enjoys mathematics",false],["Security question","A public post revealing a password-recovery answer",true],["Family phone number","A relative’s private contact number",true],["Music hobby","Plays guitar in their free time",false],["Live location tag","A real-time location tag at home",true],["Favorite animal","Likes dogs and cats",false]]}
+ ];
+ let previous=-1;
+ function renderProfile(){
+  let next=Math.floor(Math.random()*profileSets.length);
+  if(profileSets.length>1)while(next===previous)next=Math.floor(Math.random()*profileSets.length);
+  previous=next;
+  const profile=profileSets[next];
+  $("detectiveProfileName").textContent=profile.name;
+  choicesEl.replaceChildren();
+  feedback.textContent="";
+  [...profile.items].sort(()=>Math.random()-.5).forEach(([label,detail,risk])=>{
+   const row=document.createElement("label");row.className="detective-choice";
+   const input=document.createElement("input");input.type="checkbox";input.dataset.risk=String(risk);
+   const span=document.createElement("span");span.className="habit-text";const strong=document.createElement("strong");
+   strong.textContent=label+": ";span.append(strong,document.createTextNode(detail));
+   row.append(input,span);choicesEl.append(row);
+  });
+ }
+ $("checkDetective").addEventListener("click",()=>{
+  const choices=[...choicesEl.querySelectorAll('input[type="checkbox"]')];
+  let correct=0,missed=0,extra=0;
+  choices.forEach(input=>{
+   const risky=input.dataset.risk==="true",row=input.closest(".detective-choice");
+   row.classList.remove("correct-pick","missed-pick");
+   if(input.checked&&risky){correct++;row.classList.add("correct-pick");}
+   else if(!input.checked&&risky){missed++;row.classList.add("missed-pick");}
+   else if(input.checked&&!risky){extra++;row.classList.add("missed-pick");}
+  });
+  const total=choices.filter(x=>x.dataset.risk==="true").length;
+  feedback.textContent=correct===total&&missed===0&&extra===0
+   ?"✓ Great work! You identified all the details that should not be public."
+   :"You identified "+correct+" of "+total+" risky details. Review the highlighted choices and consider what could reveal someone's identity, routine, or location.";
+ });
+ $("resetDetective").addEventListener("click",renderProfile);
+ renderProfile();
+})();
 
 
 /* ---------- Scroll-scrubbed statement ---------- */
