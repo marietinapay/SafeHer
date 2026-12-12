@@ -3,623 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; frame-src https://www.youtube.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; frame-src https://www.youtube.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="SafeHer helps women and girls  learn about online harassment, cyberstalking, digital privacy, and safer ways to seek help.">
 <meta name="theme-color" content="#FFF4F5">
 <title>SafeHer | Your Digital Space. Your Rules.</title>
-<script>document.documentElement.classList.add("js","is-loading");</script>
-<style>
-:root{
-  --bg:#ECEBE5;
-  --bg2:#E2E0D8;
-  --surface:#F8F7F3;
-  --ink:#1B1719;
-  --ink2:#575051;
-  --rose:#E0455C;
-  --rose-d:#B3263F;
-  --rose-soft:#F4D3D6;
-  --lilac:#DDD6EE;
-  --mint:#CFE6D6;
-  --mint-d:#2B6B43;
-  --line:rgba(27,23,25,.13);
-  --radius:24px;
-  --shadow:0 18px 50px rgba(120,60,85,.10);
-  --serif:Georgia,"Times New Roman",serif;
-  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --ease:cubic-bezier(.2,.75,.2,1);
-}
-*{box-sizing:border-box}
-/* Subtle paper texture and custom cursor */
-body{position:relative;isolation:isolate;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M5 3.5 22.5 15l-7.2 1.2-3.7 7.1z' fill='%23E0455C' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 5 3, auto}
-body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.19;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");mix-blend-mode:multiply}
-a,button,[role="button"],select,label[for],.check-row{cursor:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2732%27 height=%2732%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M11 15V7.5a2 2 0 0 1 4 0V14 6a2 2 0 0 1 4 0v8-6a2 2 0 0 1 4 0v8-4a2 2 0 0 1 4 0v9c0 6-4 10-10 10h-1c-3 0-5-1-7-4l-4-6a2.2 2.2 0 0 1 3.7-2.3L11 22z%27 fill=%27%23E0455C%27 stroke=%27%23fff%27 stroke-width=%271.5%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") 12 5,pointer}input,textarea{cursor:text}
-input,textarea{cursor:text}
-html{scroll-behavior:smooth;background:linear-gradient(135deg,#fff8f5 0%,#f8e9ee 28%,#f1eafa 58%,#fff4e9 82%,#fbe5ec 100%);background-attachment:fixed}
-body{margin:0;background:linear-gradient(135deg,rgba(255,248,245,.94) 0%,rgba(248,233,238,.92) 28%,rgba(241,234,250,.92) 58%,rgba(255,244,233,.94) 82%,rgba(251,229,236,.94) 100%);background-attachment:fixed;color:var(--ink);font-family:var(--sans);line-height:1.6;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
-button,input,textarea,select{font:inherit;color:inherit}
-button{cursor:pointer}
-a{color:inherit}
-h1,h2,h3,p{margin-top:0}
-:focus-visible{outline:3px solid var(--rose-d);outline-offset:3px;border-radius:6px}
-h1[tabindex="-1"]:focus{outline:none}
-.skip{position:absolute;left:-999px;top:8px;background:var(--rose-soft);padding:10px 14px;z-index:200;border-radius:10px}
-.skip:focus{left:10px}
-
-/* Loader */
-.loader{display:none}
-.is-loading .loader{display:grid;position:fixed;inset:0;z-index:300;background:var(--bg);place-items:center;transition:opacity .6s ease,visibility .6s}
-.loader.done{opacity:0;visibility:hidden}
-.loader-inner{text-align:center;width:min(280px,70vw)}
-.loader-logo{font-family:var(--serif);font-size:2.2rem;letter-spacing:-.04em}
-.loader-logo em{color:var(--rose);font-style:italic}
-.loader-line{height:2px;background:var(--line);margin:18px 0 10px;border-radius:2px;overflow:hidden}
-.loader-line span{display:block;height:100%;width:0;background:var(--rose)}
-.loader-text{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
-
-/* Scroll progress */
-.scroll-progress{position:fixed;z-index:120;top:0;left:0;right:0;height:3px;pointer-events:none}
-.scroll-progress span{display:block;height:100%;width:0;background:var(--rose)}
-
-/* Header */
-header{position:sticky;top:0;z-index:100;background:linear-gradient(110deg,rgba(255,248,247,.88),rgba(246,232,244,.88),rgba(255,244,235,.90));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(224,69,92,.16);box-shadow:0 8px 28px rgba(90,48,76,.07);transition:transform .4s var(--ease)}
-.nav-wrap{max-width:1180px;margin:auto;padding:13px 24px;display:flex;align-items:center;gap:24px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:1.2rem;letter-spacing:-.04em;white-space:nowrap}
-.brand-mark{width:36px;height:36px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;flex:0 0 auto}.brand-mark svg{width:29px;height:29px;display:block}.brand-mark{box-shadow:0 0 0 3px rgba(224,69,92,.10),0 0 18px rgba(224,69,92,.22)}
-nav{display:flex;align-items:center;gap:5px;margin-left:auto;padding:6px 7px;border:1px solid rgba(224,69,92,.14);border-radius:999px;background:rgba(255,255,255,.52);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 5px 18px rgba(90,48,76,.06)}
-.nav-btn{border:0;background:transparent;padding:10px 14px;border-radius:999px;font-weight:700;font-size:.88rem;letter-spacing:.005em;color:var(--ink2);transition:background-color .25s,color .25s,box-shadow .25s,transform .25s}
-.nav-btn:hover{background:rgba(224,69,92,.09);color:var(--rose-d);transform:translateY(-1px)}
-.nav-btn[aria-current="page"]{background:linear-gradient(135deg,#f8dce4,#f0e2f3);color:var(--rose-d);box-shadow:0 2px 10px rgba(224,69,92,.13),0 0 15px rgba(224,69,92,.12)}
-.menu-toggle{display:none;margin-left:auto;background:transparent;border:1px solid var(--ink);border-radius:12px;padding:8px 12px;font-weight:700}
-
-/* Buttons */
-.primary,.nav-cta,.secondary{border-radius:999px;font-weight:750;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .3s var(--ease),box-shadow .3s,background-color .25s,color .25s}
-.primary,.nav-cta{border:1px solid var(--ink);background:var(--ink);color:var(--bg);padding:12px 20px}
-.nav-cta{padding:10px 17px;margin-left:5px;font-size:.88rem;background:linear-gradient(115deg,#462d43,#713d5b);border:1px solid rgba(255,255,255,.35);box-shadow:0 4px 13px rgba(70,45,67,.17);animation:navGlow 4.8s ease-in-out infinite}
-.secondary{border:1px solid var(--ink);background:transparent;padding:11px 19px}
-.primary:hover,.nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(42,24,36,.22),0 0 18px rgba(224,69,92,.22)}
-.secondary:hover{background:var(--rose-soft);transform:translateY(-2px)}
-button:not(:disabled):active{transform:scale(.97)}
-button:disabled{cursor:not-allowed;opacity:.55}
-.arrow{display:inline-block;transition:transform .3s var(--ease)}
-.primary:hover .arrow,.secondary:hover .arrow{transform:translateX(4px)}
-
-/* Layout */
-main{min-height:70vh}
-.page{display:none}
-.page.active{display:block;animation:pageIn .6s var(--ease)}
-@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.container{width:min(1140px,calc(100% - 48px));margin:auto}
-.section{padding:clamp(56px,8vw,104px) 0}
-.eyebrow,.kicker{font-size:.76rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--rose-d)}
-h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.045em}
-h1{font-size:clamp(3rem,7vw,6.2rem);line-height:.96;margin:20px 0 26px}
-h2{font-size:clamp(2.1rem,4.4vw,3.8rem);line-height:1.02;margin-bottom:16px}
-h3{font-size:1.4rem;line-height:1.15;margin-bottom:10px}
-h1 em,h2 em{color:var(--rose);font-style:italic;font-weight:400}
-.lead{font-size:clamp(1.05rem,1.4vw,1.22rem);color:var(--ink2);max-width:600px}
-.section-head{max-width:720px;margin-bottom:34px}
-.section-head p{color:var(--ink2);font-size:1.05rem}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
-.small{font-size:.88rem}
-.muted{color:var(--ink2)}
-.page-hero{padding:clamp(54px,8vw,100px) 0 30px}
-.page-hero .lead{max-width:740px}
-
-/* Cards */
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
-.card:hover{transform:translateY(-4px);border-color:rgba(200,80,110,.4);box-shadow:0 24px 60px rgba(120,60,85,.16)}
-.card p{color:var(--ink2)}
-.card p:last-child{margin-bottom:0}
-.card-tint{background:var(--rose-soft);border-color:transparent}
-.card-tint p{color:#4A2E3B}
-.card-lilac{background:var(--lilac);border-color:transparent}
-.card-lilac p{color:#44385A}
-.card-icon{width:46px;height:46px;border-radius:15px;background:var(--rose-soft);display:grid;place-items:center;font-size:1.3rem;margin-bottom:16px;color:var(--rose-d);transition:transform .35s var(--ease)}
-.card-tint .card-icon{background:#fff}
-.card:hover .card-icon{transform:translateY(-3px) rotate(-6deg)}
-
-/* Small neon-like highlights, kept intentionally subtle */
-.hero .pill{box-shadow:0 0 0 1px rgba(224,69,92,.12),0 0 18px rgba(224,69,92,.16)}
-.card:hover .card-icon{filter:drop-shadow(0 0 7px rgba(224,69,92,.28))}
-.story-index{ text-shadow:0 0 10px rgba(224,69,92,.18)}
-.scroll-progress span{box-shadow:0 0 10px rgba(224,69,92,.55)}
-.inline-link{font-weight:800;text-decoration-thickness:2px;text-underline-offset:3px;color:var(--rose-d)}
-.callout{border-left:5px solid var(--rose);background:var(--rose-soft);padding:18px 20px;border-radius:0 16px 16px 0}
-.notice{border:1.5px dashed var(--rose);border-radius:16px;padding:16px 18px;background:#fff}
-ul.clean{padding-left:20px;margin-bottom:0}
-ul.clean li{margin:8px 0}
-
-/* Hero */
-.hero{position:relative;overflow:hidden;padding:clamp(56px,9vw,120px) 0 clamp(60px,8vw,100px);isolation:isolate}
-#dotField{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.hero:before{content:"";position:absolute;z-index:-1;right:-12vw;top:-14vw;width:52vw;height:52vw;max-width:720px;max-height:720px;border-radius:50%;background:radial-gradient(circle,rgba(248,222,229,.95),rgba(248,222,229,0) 68%)}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(30px,6vw,80px)}
-.pill{display:inline-flex;align-items:center;gap:8px;background:var(--rose-soft);border-radius:999px;padding:8px 14px;font-size:.78rem;font-weight:800;letter-spacing:.06em;color:var(--rose-d)}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.hero-art{position:relative;min-height:520px;display:grid;place-items:center}
-.arch{position:absolute;inset:6% 6% 0;border-radius:999px 999px 36px 36px;background:linear-gradient(170deg,#F4C7D2 0%,#E9E0F3 100%);border:1px solid var(--line)}
-.px{position:absolute;transition:transform .35s ease-out}
-.px1{transform:translate(calc(var(--mx,0)*14px),calc(var(--my,0)*10px))}
-.px2{transform:translate(calc(var(--mx,0)*-20px),calc(var(--my,0)*-14px))}
-.px3{transform:translate(calc(var(--mx,0)*26px),calc(var(--my,0)*18px))}
-.float{animation:floaty 6s ease-in-out infinite}
-.float.d2{animation-delay:-2s}.float.d3{animation-delay:-4s}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.ui-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:var(--shadow)}
-.ui-main{top:20%;left:12%;width:min(300px,72%)}
-.ui-main .kicker{display:block;margin-bottom:6px}
-.ui-main strong{font-family:var(--serif);font-size:1.7rem;font-weight:500;line-height:1.05;letter-spacing:-.04em;display:block;margin-bottom:12px}
-.mini-bar{height:8px;background:var(--bg2);border-radius:99px;overflow:hidden}
-.mini-bar span{display:block;height:100%;width:0;background:var(--rose);border-radius:99px;animation:fillBar 2.2s .8s var(--ease) forwards}
-@keyframes fillBar{to{width:67%}}
-.ui-row{display:flex;align-items:center;gap:10px;font-size:.88rem;font-weight:650;margin-top:10px;color:var(--ink2)}
-.ui-dot{width:20px;height:20px;border-radius:50%;background:var(--mint);color:var(--mint-d);display:grid;place-items:center;font-size:.7rem;font-weight:900;flex:0 0 auto}
-.ui-chip{top:8%;right:4%;display:flex;gap:8px;align-items:center;padding:10px 16px;border-radius:999px;font-weight:800;font-size:.82rem}
-.ui-chip2{bottom:12%;right:2%;padding:12px 18px;border-radius:999px;font-weight:800;font-size:.82rem;background:var(--ink);color:var(--bg)}
-.ui-chip3{bottom:20%;left:2%;padding:10px 16px;border-radius:999px;font-weight:800;font-size:.82rem;background:var(--lilac)}
-
-
-/* Added SafeHer editorial illustration */
-.safeher-visual{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,64px);align-items:center;background:#F8F0EC;border:1px solid var(--line);border-radius:32px;overflow:hidden;padding:clamp(16px,3vw,28px);box-shadow:var(--shadow)}
-.safeher-visual img{display:block;width:100%;height:100%;min-height:260px;max-height:430px;object-fit:cover;border-radius:22px}
-.safeher-visual-copy{padding:clamp(8px,2vw,22px)}
-.safeher-visual-copy p{color:var(--ink2)}
-.safeher-visual-copy .eyebrow{color:var(--rose-d)}
-@media(max-width:760px){.safeher-visual{grid-template-columns:1fr}.safeher-visual img{min-height:190px;max-height:300px}.safeher-visual-copy{padding:8px 4px 4px}}
-
-/* Marquee */
-.marquee{overflow:hidden;border-block:1px solid var(--line);background:var(--surface);padding:16px 0}
-.marquee-track{display:flex;width:max-content;animation:marq 38s linear infinite}
-.marquee:hover .marquee-track{animation-play-state:paused}
-@keyframes marq{to{transform:translateX(-50%)}}
-
-/* Story */
-.story-section{padding:clamp(64px,9vw,120px) 0;background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(239,225,245,.42),rgba(255,239,232,.42));border-bottom:1px solid var(--line)}
-.story-layout{display:grid;grid-template-columns:1fr .9fr;gap:clamp(36px,8vw,100px);align-items:start}
-.story-copy>h2{max-width:640px;margin-bottom:46px}
-.story-step{padding:26px 0 40px 24px;border-left:1px solid var(--line);opacity:.4;transition:opacity .5s ease,transform .5s var(--ease),border-color .5s;min-height:34vh}
-.story-step.is-active{opacity:1;border-left:3px solid var(--rose);transform:translateX(6px)}
-.story-index{font-size:.72rem;font-weight:800;letter-spacing:.16em;color:var(--rose-d)}
-.story-step h3{margin:10px 0;font-size:1.7rem}
-.story-step p{max-width:470px;color:var(--ink2);margin-bottom:0}
-.story-visual{position:sticky;top:15vh;display:grid;place-items:center}
-.phone{width:min(300px,100%);aspect-ratio:9/17;border-radius:44px;background:#fff;border:1px solid var(--line);box-shadow:0 36px 80px rgba(120,60,85,.2);padding:12px;position:relative}
-.phone:before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:76px;height:20px;border-radius:99px;background:var(--ink);z-index:3;opacity:.9}
-.screen{position:relative;height:100%;border-radius:34px;background:var(--bg);overflow:hidden}
-.scene{position:absolute;inset:0;padding:56px 20px 20px;opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s var(--ease);pointer-events:none}
-.phone[data-scene="0"] .scene-0,.phone[data-scene="1"] .scene-1,.phone[data-scene="2"] .scene-2{opacity:1;transform:none}
-.scene h4{margin:0 0 14px;font-family:var(--serif);font-weight:500;font-size:1.35rem;letter-spacing:-.03em}
-.bubble{background:#fff;border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:10px 13px;font-size:.84rem;margin-bottom:9px;max-width:92%;opacity:0;transform:translateX(-10px);transition:opacity .45s ease,transform .45s var(--ease)}
-.phone[data-scene="0"] .bubble{opacity:1;transform:none}
-.phone[data-scene="0"] .bubble:nth-of-type(2){transition-delay:.35s}
-.phone[data-scene="0"] .bubble:nth-of-type(3){transition-delay:.7s}
-.flags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
-.flag{background:var(--rose-soft);color:var(--rose-d);font-size:.72rem;font-weight:800;border-radius:99px;padding:6px 11px;opacity:0;transform:scale(.85);transition:opacity .4s ease,transform .4s var(--ease)}
-.phone[data-scene="0"] .flag{opacity:1;transform:none}
-.phone[data-scene="0"] .flag:nth-child(1){transition-delay:1.1s}
-.phone[data-scene="0"] .flag:nth-child(2){transition-delay:1.35s}
-.phone[data-scene="0"] .flag:nth-child(3){transition-delay:1.6s}
-.set-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:9px;font-size:.84rem;font-weight:650}
-.tg{width:38px;height:22px;border-radius:99px;background:#D8CCD2;position:relative;flex:0 0 auto;transition:background-color .4s}
-.tg:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .4s var(--ease)}
-.phone[data-scene="1"] .tg{background:var(--rose)}
-.phone[data-scene="1"] .tg:after{transform:translateX(16px)}
-.phone[data-scene="1"] .set-row:nth-of-type(1) .tg,.phone[data-scene="1"] .set-row:nth-of-type(1) .tg:after{transition-delay:.4s}
-.phone[data-scene="1"] .set-row:nth-of-type(2) .tg,.phone[data-scene="1"] .set-row:nth-of-type(2) .tg:after{transition-delay:.8s}
-.phone[data-scene="1"] .set-row:nth-of-type(3) .tg,.phone[data-scene="1"] .set-row:nth-of-type(3) .tg:after{transition-delay:1.2s}
-.phone[data-scene="1"] .set-row:nth-of-type(4) .tg,.phone[data-scene="1"] .set-row:nth-of-type(4) .tg:after{transition-delay:1.6s}
-.act{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:9px;font-size:.84rem;font-weight:650}
-.act b{width:24px;height:24px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;font-size:.72rem;color:transparent;transition:background-color .4s,color .4s;flex:0 0 auto}
-.phone[data-scene="2"] .act b{background:var(--mint);color:var(--mint-d)}
-.phone[data-scene="2"] .act:nth-of-type(1) b{transition-delay:.4s}
-.phone[data-scene="2"] .act:nth-of-type(2) b{transition-delay:.8s}
-.phone[data-scene="2"] .act:nth-of-type(3) b{transition-delay:1.2s}
-.phone-note{margin-top:14px;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 14px;font-size:.82rem;font-weight:650;text-align:center}
-.visual-label{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);font-size:.7rem;letter-spacing:.16em;color:var(--ink2);white-space:nowrap}
-
-/* Stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
-.stat{padding:28px 20px 10px 0;border-right:1px solid var(--line)}
-.stat:last-child{border-right:0}
-.stat+.stat{padding-left:24px}
-.stat strong{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(2.8rem,5vw,4.4rem);letter-spacing:-.06em;line-height:1;color:var(--rose)}
-.stat span{font-size:.9rem;color:var(--ink2)}
-
-/* Banner */
-.banner{background:var(--ink);color:var(--bg);border-radius:8px 44px 8px 44px;padding:clamp(28px,5vw,56px);display:flex;align-items:center;justify-content:space-between;gap:24px}
-.banner p{max-width:640px;margin:0;color:rgba(251,246,240,.8)}
-.banner .eyebrow{color:#F4C7D2}
-.banner h2{color:#fff}
-.banner .primary{background:var(--rose);border-color:var(--rose);color:#fff;white-space:nowrap}
-.community-teaser{display:flex;align-items:center;justify-content:space-between;gap:24px}
-
-/* Accordion */
-.topic-list{display:grid;gap:12px}
-.topic{border:1px solid var(--line);border-radius:20px;background:var(--surface);transition:border-color .3s,box-shadow .3s}
-.topic.open{border-color:rgba(200,80,110,.5);box-shadow:var(--shadow)}
-.topic>h3{margin:0;font-family:var(--sans);font-size:1rem;letter-spacing:-.01em}
-.topic-btn{width:100%;border:0;background:transparent;padding:20px 22px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:800;border-radius:20px}
-.topic-icon{width:30px;height:30px;border-radius:50%;background:var(--rose-soft);display:grid;place-items:center;color:var(--rose-d);transition:transform .35s var(--ease);flex:0 0 auto}
-.topic.open .topic-icon{transform:rotate(45deg)}
-.topic-content{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s var(--ease),visibility 0s .4s}
-.topic.open .topic-content{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
-.topic-inner{overflow:hidden;padding:0 22px;color:var(--ink2)}
-.topic.open .topic-inner{padding-bottom:22px}
-.topic-inner p:last-child{margin-bottom:0}
-
-/* Rights chips */
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
-.chip{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:9px 15px;font-weight:700;font-size:.88rem;transition:background-color .25s,border-color .25s,color .25s}
-.chip:hover{border-color:var(--rose)}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip-panel{min-height:96px}
-
-/* Quiz */
-.quiz-box{border:1px solid var(--line);border-radius:28px;padding:clamp(20px,4vw,36px);background:var(--surface);box-shadow:var(--shadow)}
-.progress{height:8px;background:var(--bg2);border-radius:99px;overflow:hidden;margin:18px 0 24px}
-.progress span{height:100%;display:block;background:var(--rose);width:0;transition:width .45s var(--ease);border-radius:99px}
-.answers{display:grid;gap:10px;margin:20px 0}
-.answer{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg);text-align:left;font-weight:650;transition:background-color .25s,border-color .25s,transform .25s}
-.answer:not(:disabled):hover{background:var(--rose-soft);border-color:var(--rose);transform:translateX(4px)}
-.answer.right{background:var(--mint);border-color:var(--mint-d);opacity:1}
-.answer.wrong{background:var(--rose-soft);border-color:var(--rose-d);opacity:1}
-.answer:disabled{cursor:default;opacity:.7}
-.quiz-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.feedback{min-height:30px;font-weight:650;margin:10px 0}
-.result-score{font-family:var(--serif);font-size:4rem;letter-spacing:-.06em;color:var(--rose);line-height:1}
-@keyframes popIn{0%{opacity:0;transform:scale(.97) translateY(8px)}100%{opacity:1;transform:none}}
-.pop{animation:popIn .3s var(--ease)}
-.checklist{display:grid;gap:12px}
-.check-row{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--line);border-radius:15px;padding:14px;background:var(--bg);transition:background-color .25s,border-color .25s;cursor:pointer}
-.check-row:has(input:checked){background:var(--mint);border-color:var(--mint-d)}
-.check-row.random-pick{outline:2px solid var(--rose);outline-offset:3px}
-.check-row input{width:20px;height:20px;accent-color:var(--rose-d);margin-top:3px;flex:0 0 auto}
-.check-progress{font-weight:800;margin:14px 0 0}
-.scenario-options{display:grid;gap:10px;margin:14px 0}
-.scenario-options button,.rf-btns button{text-align:left;border:1px solid rgba(42,24,36,.2);border-radius:14px;background:#fff;padding:13px 15px;font-weight:650;transition:background-color .25s,transform .25s}
-.scenario-options button:not(:disabled):hover,.rf-btns button:not(:disabled):hover{background:var(--rose-soft);transform:translateX(4px)}
-.scenario-options button.right,.rf-btns button.right{background:var(--mint);border-color:var(--mint-d)}
-.scenario-options button.wrong,.rf-btns button.wrong{background:#fff;border-color:var(--rose-d);text-decoration:line-through;text-decoration-color:var(--rose)}
-.scenario-options button:disabled,.rf-btns button:disabled{opacity:.85;cursor:default}
-.rf-card{font-family:var(--serif);font-size:clamp(1.4rem,2.6vw,2rem);letter-spacing:-.03em;line-height:1.2;margin:12px 0 18px}
-.rf-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.rf-btns button{text-align:center}
-
-/* Resources / forms */
-.resource{display:flex;flex-direction:column;gap:6px}
-.resource a{font-weight:800;color:var(--rose-d)}
-.resource .nums{font-weight:650;color:var(--ink)}
-.form-grid{display:grid;gap:14px}
-label{font-weight:750;display:block;margin-bottom:6px}
-input[type="text"],textarea,select{width:100%;border:1px solid rgba(42,24,36,.25);border-radius:13px;background:#fff;padding:12px 14px}
-textarea{min-height:120px;resize:vertical}
-.form-note{font-size:.85rem;color:var(--ink2);display:flex;justify-content:space-between;gap:10px}
-.community-toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 18px}
-.community-toolbar label{margin:0}
-.community-toolbar select{width:auto;min-width:230px}
-.report-card{display:flex;flex-direction:column;gap:10px;min-height:210px}
-.report-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.report-tag{display:inline-flex;background:var(--rose-soft);color:var(--rose-d);border-radius:99px;padding:5px 11px;font-size:.74rem;font-weight:800}
-.report-status{font-size:.72rem;font-weight:800;letter-spacing:.06em;color:var(--ink2)}
-.report-card p{overflow-wrap:anywhere}
-footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px;background:linear-gradient(120deg,rgba(248,226,234,.78),rgba(239,230,248,.78),rgba(255,241,229,.82))}
-.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
-.footer-inner p{margin:0;font-size:.88rem}
-.footer-links{display:flex;gap:6px;flex-wrap:wrap}
-
-/* Reveal (only when JS is on) */
-.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.js .reveal.is-visible{opacity:1;transform:none}
-.js .reveal.d1{transition-delay:.08s}.js .reveal.d2{transition-delay:.16s}.js .reveal.d3{transition-delay:.24s}
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
-.w>span{display:inline-block;transform:translateY(105%);animation:wordUp .9s var(--ease) forwards;animation-delay:calc(var(--i)*70ms + 80ms)}
-.is-loading .w>span{animation-play-state:paused}
-@keyframes wordUp{to{transform:none}}
-.noscript{padding:12px;background:var(--rose-soft);text-align:center;font-weight:700}
-
-@media(max-width:900px){
- .hero-grid,.two-col,.story-layout{grid-template-columns:1fr}
- .hero-art{min-height:420px}
- .grid-3{grid-template-columns:1fr 1fr}
- .stats{grid-template-columns:1fr 1fr}
- .stat:nth-child(2){border-right:0}
- .stat:nth-child(3){padding-left:0}
- .story-visual{display:none}
- .story-step{opacity:1;min-height:0;padding-bottom:28px}
- nav{display:none;position:absolute;top:100%;left:12px;right:12px;background:linear-gradient(145deg,rgba(255,250,250,.98),rgba(246,235,247,.98),rgba(255,246,237,.98));border:1px solid rgba(224,69,92,.18);border-radius:22px;padding:13px;box-shadow:0 16px 38px rgba(72,42,67,.16);align-items:stretch;flex-direction:column;margin-top:8px;gap:5px}
- nav.open{display:flex}
- .nav-btn{text-align:left;padding:12px 15px}
- .nav-cta{margin:7px 0 0;justify-content:center}
- .menu-toggle{display:block}
-}
-@media(max-width:620px){
- .container{width:calc(100% - 30px)}
- .grid-3,.grid-2{grid-template-columns:1fr}
- .banner,.community-teaser{align-items:flex-start;flex-direction:column}
- .hero-art{min-height:360px}
- .ui-main{left:8%}
- .community-toolbar select{width:100%}
- .rf-btns{grid-template-columns:1fr}
- h1{font-size:clamp(2.7rem,14vw,4rem)}
-}
-@media(prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}
- *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
- .js .reveal{opacity:1;transform:none}
- .w>span{transform:none}
- .marquee-track{animation:none;flex-wrap:wrap;width:auto}
- .mini-bar span{width:67%}
-}
-
-/* ===== Akai Ito-inspired refresh ===== */
-.ic{width:56px;height:56px;display:block;flex:0 0 auto;filter:drop-shadow(0 3px 0 rgba(27,23,25,.12))}
-.ic-xs{width:20px;height:20px;display:inline-block;vertical-align:-4px;filter:none}
-.ic-sm{width:30px;height:30px}
-.ic-lg{width:64px;height:64px}
-.ic-xl{width:84px;height:84px}
-.pill .ic{vertical-align:middle}
-.av{width:64px;height:64px;display:block;border-radius:50%;border:2.5px solid var(--ink);background:#fff;overflow:hidden}
-.av-lg{width:92px;height:92px;margin-bottom:16px}
-.av-stack{display:flex;margin-bottom:18px}
-.av-stack .av{width:58px;height:58px;margin-left:-14px}
-.av-stack .av:first-child{margin-left:0}
-.tt{display:flex;align-items:center;gap:14px}
-.page-hero{position:relative}
-.hero-sticker{position:absolute;right:0;top:54px;width:clamp(80px,11vw,150px);height:clamp(80px,11vw,150px);animation:floaty 6s ease-in-out infinite;filter:drop-shadow(0 5px 0 rgba(27,23,25,.12))}
-@media(min-width:901px){.page-hero h1{max-width:calc(100% - 190px)}}
-@media(max-width:900px){.hero-sticker{display:none}}
-.resource{position:relative}
-.resource .ic-card{position:absolute;top:20px;right:20px;width:46px;height:46px}
-.resource .kicker,.resource h3{padding-right:52px}
-.story-index{display:inline-flex;align-items:center;gap:10px}
-
-/* Hero art */
-.hero-art2{position:relative;min-height:560px;display:grid;place-items:center}
-.hero-art2 .arch{position:absolute;inset:3% 6% 0;border-radius:999px 999px 36px 36px;background:linear-gradient(170deg,var(--rose-soft) 0%,var(--lilac) 100%);border:1px solid var(--line)}
-.hero-art2:before,.hero-art2:after{content:"";position:absolute;z-index:0;pointer-events:none;border-radius:50%;filter:blur(1px)}
-.hero-art2:before{width:min(78%,440px);aspect-ratio:1;border:1px solid rgba(224,69,92,.22);box-shadow:0 0 34px rgba(224,69,92,.10),inset 0 0 28px rgba(221,214,238,.24);animation:heroHalo 18s linear infinite}
-.hero-art2:after{width:68%;aspect-ratio:1;background:radial-gradient(circle,rgba(255,255,255,.52) 0%,rgba(248,222,229,.20) 42%,transparent 70%);animation:heroBreathe 5.5s ease-in-out infinite}
-.hero-art2 .arch{z-index:1}
-.hero-phone{filter:drop-shadow(0 18px 26px rgba(120,60,85,.14))}
-@keyframes heroHalo{from{transform:rotate(0deg) scale(1)}50%{transform:rotate(180deg) scale(1.035)}to{transform:rotate(360deg) scale(1)}}
-@keyframes heroBreathe{0%,100%{transform:scale(.94);opacity:.55}50%{transform:scale(1.08);opacity:1}}\n@keyframes navGlow{0%,100%{box-shadow:0 4px 13px rgba(70,45,67,.17),0 0 0 rgba(224,69,92,0)}50%{box-shadow:0 5px 16px rgba(70,45,67,.2),0 0 16px rgba(224,69,92,.20)}}
-
-.hero-phone{width:min(250px,60%);z-index:2;position:relative}
-.fl{z-index:3}
-.fl .av{width:80px;height:80px;box-shadow:0 12px 26px rgba(27,23,25,.16)}
-.fl-a{top:7%;left:0}.fl-b{top:36%;right:-2%}.fl-c{bottom:9%;left:2%}
-.fl-d{top:3%;right:14%}.fl-e{bottom:22%;right:4%}
-.fl-f{bottom:3%;right:16%}.fl-g{top:24%;left:-2%}
-.tagchip{background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:800;font-size:.82rem;white-space:nowrap;box-shadow:0 0 18px rgba(224,69,92,.15)}
-.tagchip.lt{background:#fff;color:var(--ink);border:1px solid var(--line)}
-.ticks{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;padding:0;margin:26px 0 0;font-size:.86rem;font-weight:750;color:var(--ink2)}
-.ticks li:before{content:"♥";display:inline-block;color:var(--rose);font-size:1rem;margin-right:8px;vertical-align:-.02em;text-shadow:0 0 8px rgba(224,69,92,.35)}
-.scroll-hint{display:flex;align-items:center;gap:14px;margin-top:38px;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
-.scroll-hint i{width:1px;height:42px;background:var(--line);position:relative;overflow:hidden}
-.scroll-hint i:after{content:"";position:absolute;left:0;top:-100%;width:100%;height:100%;background:var(--rose);animation:dropLine 1.8s ease-in-out infinite}
-@keyframes dropLine{to{top:100%}}
-
-/* Marquee with stickers */
-.marquee{padding:14px 0}
-.marquee .mw{display:inline-flex;align-items:center;gap:22px;padding:0 26px;font-family:var(--serif);font-size:clamp(1.4rem,3vw,2.2rem);letter-spacing:-.03em;white-space:nowrap}
-.marquee .mw:nth-child(even) span{color:var(--rose);font-style:italic}
-.marquee .mw .ic{width:38px;height:38px}
-
-/* Phones */
-.phone{text-align:left}
-.scene.on{opacity:1;transform:none}
-.status{position:absolute;top:10px;left:24px;right:24px;display:flex;justify-content:space-between;font-size:.66rem;font-weight:800;z-index:2;letter-spacing:.02em}
-.tg.on{background:var(--rose)}
-.tg.on:after{transform:translateX(16px)}
-.phone.static .scene{opacity:1;transform:none}
-.phone.static .bubble,.phone.static .flag{opacity:1;transform:none}
-.phone.static .tg{background:var(--rose)}
-.phone.static .tg:after{transform:translateX(16px)}
-.phone.static .act b{background:var(--mint);color:var(--mint-d)}
-.pocket{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;align-items:start}
-.pocket figure{margin:0;text-align:center}
-.pocket figure:nth-child(2){margin-top:44px}
-.pocket .phone{width:min(270px,100%);margin:0 auto 20px;transition:transform .5s var(--ease)}
-.pocket figure:hover .phone{transform:translateY(-8px) rotate(-1.5deg)}
-.pocket figcaption p{max-width:290px;margin:6px auto 0}
-
-/* Scroll-scrubbed statement */
-.scrub{font-family:var(--serif);font-size:clamp(1.9rem,4.4vw,3.7rem);line-height:1.12;letter-spacing:-.04em;max-width:980px;margin:10px 0 0}
-.scrub .sw{opacity:.16;transition:opacity .35s ease}
-.scrub .sw.lit{opacity:1}
-
-/* Cards */
-.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.persona{display:flex;flex-direction:column;gap:6px}
-.persona .secondary{margin-top:auto;align-self:flex-start}
-.persona p:not(.kicker){margin-bottom:14px}
-.plan .big{font-family:var(--serif);font-size:clamp(2.4rem,4vw,3.4rem);letter-spacing:-.05em;line-height:1;margin:16px 0 10px;color:var(--ink)}
-.plan p{margin-bottom:18px}
-.banner{background:var(--rose-soft);color:var(--ink)}
-.banner p{color:#4a3a3d}
-.banner h2{color:var(--ink)}
-.banner .eyebrow{color:var(--rose-d)}
-.banner .primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.closing{background:var(--rose-soft);border-radius:8px 52px 8px 52px;padding:clamp(36px,6vw,84px);text-align:center;display:flex;flex-direction:column;align-items:center}
-.closing h2{font-size:clamp(2.4rem,6vw,5rem);margin:8px 0 18px}
-.closing .clock{max-width:560px;color:#4a3a3d;font-size:1.1rem}
-.closing .clock b{font-family:var(--serif);font-weight:500;font-size:1.3em;color:var(--ink);font-variant-numeric:tabular-nums}
-
-/* Footer columns */
-footer{padding:48px 0 30px}
-.footer-grid{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:30px}
-.fcol h4{font-family:var(--sans);font-weight:800;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rose-d);margin:0 0 12px;display:flex;align-items:center;gap:8px}
-.fcol ul{list-style:none;margin:0;padding:0}
-.fcol li{margin:8px 0;font-size:.92rem;color:var(--ink2)}
-.flink{border:0;background:none;padding:0;font:inherit;color:var(--ink);text-align:left;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .2s,color .2s}
-.flink:hover{text-decoration-color:var(--rose);color:var(--rose-d)}
-.footer-note{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:.8rem;color:var(--ink2);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.footer-note span:first-child{max-width:720px}
-
-@media(max-width:900px){
- .grid-4{grid-template-columns:1fr 1fr}
- .pocket{grid-template-columns:1fr;gap:44px}
- .pocket figure:nth-child(2){margin-top:0}
- .footer-grid{grid-template-columns:1fr 1fr}
- .footer-grid>div:first-child{grid-column:1/-1}
-}
-@media(max-width:620px){
- .grid-4{grid-template-columns:1fr}
- .footer-grid{grid-template-columns:1fr 1fr}
- .hero-art2{min-height:500px}
- .fl .av{width:62px;height:62px}
- .fl-g,.fl-d{display:none}
-}
-@media(prefers-reduced-motion:reduce){.scrub .sw{opacity:1}.scroll-hint i:after{animation:none}.hero-art2:before,.hero-art2:after,.nav-cta{animation:none}}
-
-
-/* ===== SafeHer dreamy motion layer (visual-only enhancement) ===== */
-:root{
-  color-scheme:light;
-  --dream-a:rgba(255,184,198,.48);
-  --dream-b:rgba(205,184,242,.42);
-  --dream-c:rgba(255,211,181,.43);
-  --dream-d:rgba(232,194,231,.34);
-  --glass:rgba(255,255,255,.58);
-  --glass-line:rgba(255,255,255,.72);
-  --ambient-opacity:.9;
-}
-html{background-color:#fff4f5;background-image:linear-gradient(135deg,#fff7f5 0%,#f8edf5 38%,#f2edfc 68%,#fff3e9 100%);background-attachment:fixed}
-body{background:transparent;overflow-x:hidden}
-body:after{content:"";position:fixed;inset:-18%;z-index:-2;pointer-events:none;opacity:var(--ambient-opacity);background:
- radial-gradient(ellipse 34% 30% at 12% 18%,var(--dream-a),transparent 72%),
- radial-gradient(ellipse 32% 36% at 83% 12%,var(--dream-b),transparent 72%),
- radial-gradient(ellipse 38% 34% at 76% 78%,var(--dream-c),transparent 72%),
- radial-gradient(ellipse 34% 38% at 18% 82%,var(--dream-d),transparent 72%);
- filter:blur(28px);transform:translate3d(0,0,0);animation:liquidDrift 34s ease-in-out infinite alternate}
-@keyframes liquidDrift{0%{transform:translate3d(-2%,1%,0) scale(1) rotate(0deg)}35%{transform:translate3d(2%,-1%,0) scale(1.07,.98) rotate(3deg)}70%{transform:translate3d(-1%,-2%,0) scale(.98,1.06) rotate(-2deg)}100%{transform:translate3d(2%,2%,0) scale(1.04,1.02) rotate(2deg)}}
-.ambient-layer{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict}
-.ambient-orb{position:absolute;display:block;border-radius:42% 58% 63% 37% / 44% 42% 58% 56%;filter:blur(1px);opacity:.32;will-change:transform;animation:orbFloat var(--duration,26s) ease-in-out infinite alternate;transform:translate3d(0,0,0)}
-.ambient-orb:nth-child(1){width:clamp(100px,19vw,280px);height:clamp(100px,19vw,280px);left:4%;top:18%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.8),rgba(238,147,174,.34) 52%,rgba(238,147,174,0) 74%);--duration:31s}
-.ambient-orb:nth-child(2){width:clamp(120px,23vw,330px);height:clamp(120px,23vw,330px);right:2%;top:42%;background:radial-gradient(circle at 40% 35%,rgba(255,255,255,.72),rgba(174,151,224,.34) 55%,transparent 75%);--duration:37s;animation-delay:-13s}
-.ambient-orb:nth-child(3){width:clamp(90px,17vw,240px);height:clamp(90px,17vw,240px);left:42%;bottom:2%;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.8),rgba(255,191,151,.34) 54%,transparent 74%);--duration:29s;animation-delay:-8s}
-@keyframes orbFloat{0%{transform:translate3d(-10px,12px,0) rotate(-8deg) scale(.94);border-radius:42% 58% 63% 37% / 44% 42% 58% 56%}50%{transform:translate3d(24px,-22px,0) rotate(9deg) scale(1.08);border-radius:58% 42% 38% 62% / 54% 60% 40% 46%}100%{transform:translate3d(-18px,18px,0) rotate(2deg) scale(.98);border-radius:48% 52% 58% 42% / 38% 48% 52% 62%}}
-.ambient-particle{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),var(--particle-color));box-shadow:0 0 12px var(--particle-glow);opacity:0;animation:particleJourney var(--time) ease-in-out var(--delay) infinite;will-change:transform,opacity}
-.ambient-particle.heart{width:auto;height:auto;background:none;box-shadow:none;border-radius:0;color:var(--particle-color);font-size:var(--size);text-shadow:0 0 12px var(--particle-glow)}
-.ambient-particle.heart:before{content:"♥"}
-@keyframes particleJourney{0%{opacity:0;transform:translate3d(0,24px,0) scale(.55)}15%{opacity:.56}48%{opacity:.3;transform:translate3d(var(--dx),-48px,0) scale(1)}82%{opacity:.5}100%{opacity:0;transform:translate3d(calc(var(--dx) * -0.45),-112px,0) scale(.7)}}
-.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid rgba(160,105,140,.24);border-radius:999px;padding:9px 12px;background:rgba(255,255,255,.58);color:var(--ink);font-size:.78rem;font-weight:800;white-space:nowrap;transition:transform .25s var(--ease),background .3s,border-color .3s,box-shadow .3s}
-.theme-toggle:hover{transform:translateY(-2px);background:rgba(255,255,255,.86);box-shadow:0 8px 20px rgba(120,60,85,.12)}
-.theme-icon{font-size:1rem;line-height:1}
-.card,.quiz-box,.topic,.safeher-visual,.closing,.phone,.ui-card{transition:transform .38s var(--ease),box-shadow .38s,border-color .3s,background-color .35s}
-.card:hover,.persona:hover{transform:translateY(-6px)}
-.card:hover{box-shadow:0 25px 62px rgba(120,60,85,.17),0 0 0 1px rgba(224,69,92,.08)}
-.nav-btn,.flink,.chip,.answer,.check-row,.topic-btn,.primary,.secondary,.nav-cta{transition-timing-function:var(--ease)}
-.primary,.secondary,.nav-cta{position:relative;overflow:hidden;isolation:isolate}
-.primary:after,.nav-cta:after,.secondary:after{content:"";position:absolute;inset:-40% auto -40% -45%;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.34),transparent);transform:skewX(-20deg) translateX(-180%);transition:transform .7s var(--ease);z-index:-1}
-.primary:hover:after,.nav-cta:hover:after,.secondary:hover:after{transform:skewX(-20deg) translateX(520%)}
-.js .reveal{will-change:opacity,transform}
-.js .reveal.is-visible{transition-delay:var(--reveal-delay,0ms)}
-@media(min-width:700px){.grid-2>.reveal:nth-child(2),.grid-3>.reveal:nth-child(2),.grid-4>.reveal:nth-child(2){--reveal-delay:80ms}.grid-3>.reveal:nth-child(3),.grid-4>.reveal:nth-child(3){--reveal-delay:150ms}.grid-4>.reveal:nth-child(4){--reveal-delay:220ms}}
-/* Dark theme changes surfaces and the liquid palette, not the site structure. */
-html[data-theme="dark"]{color-scheme:dark;--bg:#17141d;--bg2:#2b2533;--surface:#26212d;--ink:#f7eff7;--ink2:#c9bdcd;--rose:#f18aa5;--rose-d:#ffadc0;--rose-soft:#49303f;--lilac:#393149;--mint:#294438;--mint-d:#a5dfbb;--line:rgba(255,239,250,.14);--shadow:0 18px 50px rgba(0,0,0,.25);--dream-a:rgba(149,71,112,.32);--dream-b:rgba(102,79,158,.34);--dream-c:rgba(168,102,77,.25);--dream-d:rgba(123,80,144,.28);--glass:rgba(37,30,46,.72);--glass-line:rgba(255,255,255,.12);--ambient-opacity:.75;background-color:#17141d;background-image:linear-gradient(135deg,#17141d 0%,#211b2a 42%,#211d31 72%,#211a20 100%)}
-html[data-theme="dark"] body{color:var(--ink)}
-html[data-theme="dark"] body:before{opacity:.08;mix-blend-mode:screen}
-html[data-theme="dark"] header{background:linear-gradient(110deg,rgba(31,25,38,.9),rgba(43,31,49,.9),rgba(38,30,39,.92));border-bottom-color:rgba(255,173,192,.15)}
-html[data-theme="dark"] nav{background:rgba(42,34,51,.76);border-color:var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 5px 18px rgba(0,0,0,.14)}
-html[data-theme="dark"] .nav-btn{color:var(--ink2)}
-html[data-theme="dark"] .nav-btn:hover,html[data-theme="dark"] .nav-btn[aria-current="page"]{background:rgba(241,138,165,.16);color:#ffc0ce}
-html[data-theme="dark"] .nav-cta,html[data-theme="dark"] .primary{background:linear-gradient(120deg,#8b4567,#684c87);border-color:rgba(255,255,255,.15);color:#fff}
-html[data-theme="dark"] .secondary{border-color:rgba(255,255,255,.35);color:var(--ink)}
-html[data-theme="dark"] .theme-toggle{background:rgba(49,39,59,.86);color:var(--ink);border-color:var(--line)}
-html[data-theme="dark"] .theme-toggle:hover{background:#40334e}
-html[data-theme="dark"] .tagchip.lt{background:#fff;color:#1B1719;border-color:rgba(27,23,25,.14)}
-html[data-theme="dark"] .card,html[data-theme="dark"] .quiz-box,html[data-theme="dark"] .topic,html[data-theme="dark"] .phone,html[data-theme="dark"] .ui-card{background:var(--surface);border-color:var(--line);color:var(--ink)}
-html[data-theme="dark"] .card-tint{background:#49303f}html[data-theme="dark"] .card-lilac{background:#393149}
-html[data-theme="dark"] .card-tint p,html[data-theme="dark"] .card-lilac p,html[data-theme="dark"] .banner p,html[data-theme="dark"] .closing .clock{color:var(--ink2)}
-html[data-theme="dark"] .story-section{background:linear-gradient(135deg,rgba(46,34,53,.72),rgba(39,34,58,.72),rgba(54,38,43,.65))}
-html[data-theme="dark"] .arch{background:linear-gradient(170deg,#513548,#39314e)}
-html[data-theme="dark"] .safeher-visual{background:#292330;border-color:var(--line)}
-html[data-theme="dark"] .banner,html[data-theme="dark"] .closing{background:linear-gradient(125deg,#49303f,#393149);color:var(--ink)}
-html[data-theme="dark"] .banner h2,html[data-theme="dark"] .closing h2{color:var(--ink)}
-html[data-theme="dark"] .banner .primary{background:#f18aa5;color:#241722;border-color:#f18aa5}
-html[data-theme="dark"] .callout,html[data-theme="dark"] .notice{background:#342936;color:var(--ink);border-color:#bd7892}
-html[data-theme="dark"] .marquee{background:rgba(38,33,45,.88)}
-html[data-theme="dark"] .answer,html[data-theme="dark"] .check-row,html[data-theme="dark"] .scenario-options button,html[data-theme="dark"] .rf-btns button,html[data-theme="dark"] input[type="text"],html[data-theme="dark"] textarea,html[data-theme="dark"] select,html[data-theme="dark"] .set-row{background:#302a38;color:var(--ink);border-color:var(--line)}
-html[data-theme="dark"] .answer:hover,html[data-theme="dark"] .scenario-options button:hover,html[data-theme="dark"] .rf-btns button:hover{background:#49303f}
-html[data-theme="dark"] .phone .screen{background:#211c29}
-html[data-theme="dark"] .bubble,html[data-theme="dark"] .act{background:#302a38;color:var(--ink);border-color:var(--line)}
-html[data-theme="dark"] .phone-note{background:#f18aa5;color:#241722}
-html[data-theme="dark"] footer{background:linear-gradient(120deg,rgba(48,34,49,.94),rgba(40,34,55,.94),rgba(48,37,43,.94));border-color:var(--line)}
-html[data-theme="dark"] .fcol li,html[data-theme="dark"] .footer-note,html[data-theme="dark"] .muted,html[data-theme="dark"] .lead,html[data-theme="dark"] .section-head p{color:var(--ink2)}
-html[data-theme="dark"] .set-row .tg{background:#66566a}
-html[data-theme="dark"] .chip{background:#302a38;color:var(--ink);border-color:var(--line)}
-html[data-theme="dark"] .chip[aria-pressed="true"]{background:#f18aa5;color:#241722}
-html[data-theme="dark"] .topic.open{border-color:#bd7892}
-html[data-theme="dark"] .report-tag{background:#49303f;color:#ffc0ce}
-html[data-theme="dark"] .ui-main,.ui-chip.lt{background:var(--surface);color:var(--ink)}
-html[data-theme="dark"] .loader{background:#17141d}
-html[data-theme="dark"] .loader-text{color:var(--ink2)}
-@media(max-width:900px){.theme-toggle{width:100%;justify-content:center;padding:11px 14px}html[data-theme="dark"] nav{background:linear-gradient(145deg,rgba(31,25,38,.99),rgba(43,31,49,.99),rgba(38,30,39,.99))}}
-@media(max-width:620px){.ambient-orb{opacity:.2;filter:blur(4px)}.ambient-particle:nth-child(n+13){display:none}body:after{filter:blur(38px)}.theme-toggle{font-size:.82rem}}
-@media(hover:none){.card:hover,.persona:hover{transform:none}.pocket figure:hover .phone{transform:none}}
-@media(prefers-reduced-motion:reduce){body:after,.ambient-orb,.ambient-particle{animation:none!important}.ambient-layer{display:none}.primary:after,.nav-cta:after,.secondary:after{display:none}.js .reveal{will-change:auto}}
-
-
-/* Site-wide cursor-reactive dot field */
-#globalDotField{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-header{z-index:100}
-main,footer{position:relative;z-index:2}
-@media(hover:none){#globalDotField{display:none}}
-.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.video-card{overflow:hidden}
-.video-frame{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#211c29;margin-bottom:16px}
-.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.video-card h3{margin-bottom:8px}
-.video-card p{margin-bottom:0}
-@media(max-width:700px){.video-grid{grid-template-columns:1fr}}
-.detective-list{display:grid;gap:10px;margin:18px 0}
-.detective-choice{display:flex;align-items:flex-start;gap:12px;padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:var(--bg);font-weight:650;cursor:pointer}
-.detective-choice input{width:20px;height:20px;accent-color:var(--rose-d);flex:0 0 auto;margin-top:3px}
-.detective-choice.correct-pick{background:var(--mint);border-color:var(--mint-d)}
-.detective-choice.missed-pick{outline:2px solid var(--rose-d);outline-offset:2px}
-.detective-feedback{min-height:28px;font-weight:700;margin:12px 0}
-.print-status{display:none}
-#printChecklist{white-space:nowrap}
-@media print{
- @page{size:A4 portrait;margin:6mm}
- html,body{width:100%!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#fff!important}
- body *{visibility:hidden!important}
- #toolkit.active #privacyPrintArea,#toolkit.active #privacyPrintArea *{visibility:visible!important}
- #toolkit.active #privacyPrintArea{display:block!important;position:absolute!important;left:0!important;top:0!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important;color:#111!important;font-size:8pt!important;line-height:1.12!important}
- #privacyPrintArea .checklist{display:grid!important;grid-template-columns:1fr 1fr!important;gap:3px 7px!important;margin:4px 0!important}
- #privacyPrintArea .check-row{display:flex!important;align-items:flex-start!important;break-inside:avoid!important;page-break-inside:avoid!important;min-height:0!important;margin:0!important;background:#fff!important;color:#111!important;border:1px solid #bbb!important;border-radius:4px!important;padding:4px 5px!important;font-size:7.5pt!important;line-height:1.12!important}
- #privacyPrintArea .check-row input{display:none!important}
- #privacyPrintArea .print-status{display:inline-block!important;margin-left:4px!important;font-size:7pt!important;font-weight:700!important;color:#222!important;white-space:nowrap!important}
- #privacyPrintArea .print-only-title{display:block!important;font-size:13pt!important;line-height:1.15!important;margin:0 0 5px!important}
- #privacyPrintArea .print-controls,#privacyPrintArea .check-progress,#privacyPrintArea .progress,#privacyPrintArea #checkMsg,#privacyPrintArea #randomHabit{display:none!important}
-}
-
-</style>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/boot.js"></script>
 </head>
 <body>
 <div class="ambient-layer" id="ambientLayer" aria-hidden="true"><span class="ambient-orb"></span><span class="ambient-orb"></span><span class="ambient-orb"></span></div>
 <canvas id="globalDotField" aria-hidden="true"></canvas>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-<symbol id="ic-shield" viewBox="0 0 64 64"><path d="M32 5 55 13v19c0 14-10 23-23 27C19 55 9 46 9 32V13z" fill="#E0455C" stroke="#1B1719" stroke-width="3" stroke-linejoin="round"/><path d="m21 32 8 8 15-16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="ic-lock" viewBox="0 0 64 64"><rect x="12" y="28" width="40" height="28" rx="7" fill="#F5E3A6" stroke="#1B1719" stroke-width="3"/><path d="M20 28v-7a12 12 0 0 1 24 0v7" fill="none" stroke="#1B1719" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="41" r="4" fill="#1B1719"/><path d="M32 43v7" stroke="#1B1719" stroke-width="3.5" stroke-linecap="round"/></symbol>
-<symbol id="ic-eye" viewBox="0 0 64 64"><path d="M4 32C12 19 22 13 32 13s20 6 28 19c-8 13-18 19-28 19S12 45 4 32z" fill="#fff" stroke="#1B1719" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="32" r="11" fill="#DDD6EE" stroke="#1B1719" stroke-width="3"/><circle cx="32" cy="32" r="5" fill="#1B1719"/><circle cx="35" cy="29" r="2" fill="#fff"/></symbol>
-<symbol id="ic-chat" viewBox="0 0 64 64"><path d="M10 11h44a5 5 0 0 1 5 5v24a5 5 0 0 1-5 5H31L19 57V45h-9a5 5 0 0 1-5-5V16a5 5 0 0 1 5-5z" fill="#CFE6D6" stroke="#1B1719" stroke-width="3" stroke-linejoin="round"/><circle cx="21" cy="28" r="3.2" fill="#1B1719"/><circle cx="32" cy="28" r="3.2" fill="#1B1719"/><circle cx="43" cy="28" r="3.2" fill="#1B1719"/></symbol>
-<symbol id="ic-heart" viewBox="0 0 64 64"><path d="M32 56C10 41 5 28 5 21 5 13 11 8 18 8c6 0 11 4 14 9 3-5 8-9 14-9 7 0 13 5 13 13 0 7-5 20-27 35z" fill="#E0455C" stroke="#1B1719" stroke-width="3" stroke-linejoin="round"/><path d="M15 21c0-3 2-5 5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
-<symbol id="ic-flag" viewBox="0 0 64 64"><path d="M15 58V8" stroke="#1B1719" stroke-width="3.5" stroke-linecap="round"/><path d="M15 10h36l-9 12 9 12H15z" fill="#E0455C" stroke="#1B1719" stroke-width="3" stroke-linejoin="round"/></symbol>
-<symbol id="ic-pin" viewBox="0 0 64 64"><path d="M32 5C21 5 13 13 13 24c0 15 19 34 19 34s19-19 19-34C51 13 43 5 32 5z" fill="#DDD6EE" stroke="#1B1719" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="24" r="8" fill="#fff" stroke="#1B1719" stroke-width="3"/></symbol>
-<symbol id="ic-key" viewBox="0 0 64 64"><circle cx="21" cy="32" r="13" fill="#F5E3A6" stroke="#1B1719" stroke-width="3"/><circle cx="21" cy="32" r="4.5" fill="#fff" stroke="#1B1719" stroke-width="2.5"/><path d="M33 29h24v7h-5v6h-6v-6H33z" fill="#F5E3A6" stroke="#1B1719" stroke-width="3" stroke-linejoin="round"/></symbol>
-<symbol id="ic-phone" viewBox="0 0 64 64"><rect x="17" y="5" width="30" height="54" rx="8" fill="#fff" stroke="#1B1719" stroke-width="3"/><rect x="22" y="13" width="20" height="33" rx="3" fill="#F4D3D6"/><circle cx="32" cy="52" r="2.2" fill="#1B1719"/></symbol>
-<symbol id="ic-spark" viewBox="0 0 64 64"><path d="M32 4l6 22 22 6-22 6-6 22-6-22L4 32l22-6z" fill="#F5E3A6" stroke="#1B1719" stroke-width="3" stroke-linejoin="round"/></symbol>
-<symbol id="ic-bell" viewBox="0 0 64 64"><path d="M32 7c-10 0-16 8-16 18v12l-6 9h44l-6-9V25c0-10-6-18-16-18z" fill="#F5E3A6" stroke="#1B1719" stroke-width="3" stroke-linejoin="round"/><path d="M26 50a6 6 0 0 0 12 0z" fill="#1B1719"/></symbol>
-<symbol id="av-1" viewBox="0 0 120 120"><rect width="120" height="120" fill="#F4D3D6"/><path d="M28 54C26 18 94 18 92 54l2 52H26z" fill="#1B1719"/><path d="M14 120c0-26 20-38 46-38s46 12 46 38z" fill="#4A3F63"/><rect x="52" y="68" width="16" height="18" rx="6" fill="#C98F6B"/><ellipse cx="60" cy="52" rx="21" ry="25" fill="#D9A27C"/><path d="M38 48C40 28 82 26 82 48 72 38 52 36 38 48z" fill="#1B1719"/><circle cx="52" cy="55" r="2.2" fill="#1B1719"/><circle cx="68" cy="55" r="2.2" fill="#1B1719"/><path d="M53 65q7 6 14 0" fill="none" stroke="#1B1719" stroke-width="2.4" stroke-linecap="round"/></symbol>
-<symbol id="av-2" viewBox="0 0 120 120"><rect width="120" height="120" fill="#CFE6D6"/><circle cx="60" cy="46" r="31" fill="#2B1D18"/><circle cx="60" cy="17" r="13" fill="#2B1D18"/><path d="M14 120c0-26 20-38 46-38s46 12 46 38z" fill="#E0455C"/><rect x="52" y="68" width="16" height="18" rx="6" fill="#7A4B31"/><ellipse cx="60" cy="54" rx="21" ry="25" fill="#8D5A3C"/><path d="M39 46C42 30 78 30 81 46 72 40 48 40 39 46z" fill="#2B1D18"/><circle cx="52" cy="56" r="2.2" fill="#1B1719"/><circle cx="68" cy="56" r="2.2" fill="#1B1719"/><path d="M53 66q7 6 14 0" fill="none" stroke="#1B1719" stroke-width="2.4" stroke-linecap="round"/></symbol>
-<symbol id="av-3" viewBox="0 0 120 120"><rect width="120" height="120" fill="#DDD6EE"/><path d="M30 58C26 22 94 22 90 58v22H30z" fill="#6B3F2A"/><path d="M14 120c0-26 20-38 46-38s46 12 46 38z" fill="#F5E3A6"/><rect x="52" y="68" width="16" height="18" rx="6" fill="#E8B992"/><ellipse cx="60" cy="54" rx="21" ry="25" fill="#F1C9A5"/><path d="M38 47C44 30 76 30 82 47 70 41 50 41 38 47z" fill="#6B3F2A"/><circle cx="52" cy="56" r="2.2" fill="#1B1719"/><circle cx="68" cy="56" r="2.2" fill="#1B1719"/><path d="M53 66q7 6 14 0" fill="none" stroke="#1B1719" stroke-width="2.4" stroke-linecap="round"/></symbol>
-<symbol id="av-4" viewBox="0 0 120 120"><rect width="120" height="120" fill="#F5E3A6"/><path d="M12 120c0-24 20-34 48-34s48 10 48 34z" fill="#4A3F63"/><path d="M28 58C24 18 96 18 92 58c0 26-14 40-32 40S28 84 28 58z" fill="#4A3F63"/><ellipse cx="60" cy="58" rx="18" ry="22" fill="#E3B58F"/><circle cx="53" cy="58" r="2.2" fill="#1B1719"/><circle cx="67" cy="58" r="2.2" fill="#1B1719"/><path d="M54 68q6 5 12 0" fill="none" stroke="#1B1719" stroke-width="2.4" stroke-linecap="round"/></symbol>
-</defs></svg>
 
 <noscript><div class="noscript">SafeHer works best with JavaScript turned on (for the quiz, checklist, and learning activities).</div></noscript>
 <div class="loader" id="loader" aria-hidden="true"><div class="loader-inner"><div class="loader-logo">Safe<em>Her</em></div><div class="loader-line"><span id="loaderBar"></span></div><div class="loader-text"><span id="loaderPct">0</span>% · setting up your safe space</div></div></div>
@@ -651,7 +45,7 @@ main,footer{position:relative;z-index:2}
   <canvas id="dotField" aria-hidden="true"></canvas>
   <div class="container hero-grid">
    <div>
-    <span class="pill"><svg class="ic ic-xs" aria-hidden="true"><use href="#ic-shield"/></svg> DIGITAL SAFETY</span>
+    <span class="pill"><img class="ic ic-xs" src="images/icons/ic-shield.svg" alt=""> DIGITAL SAFETY</span>
     <h1 id="home-title" data-split>Your safety.<br><em>Your space.</em><br>Your voice.</h1>
     <p class="lead">The internet should be a place to connect, learn, and express yourself, not a place where your privacy or peace of mind is taken away.</p>
     <p class="muted">SafeHer is a learning space that helps women and girls recognize online harassment, protect personal information, and find trusted support.</p>
@@ -665,18 +59,18 @@ main,footer{position:relative;z-index:2}
     <div class="arch"></div>
     <div class="phone hero-phone"><div class="screen"><div class="status"><span>23:41</span><span>◉ ◉ ▮</span></div>
      <div class="scene on" style="text-align:center">
-      <svg class="ic ic-xl" style="margin:6px auto 8px"><use href="#ic-shield"/></svg>
+      <img class="ic ic-xl" style="margin:6px auto 8px" src="images/icons/ic-shield.svg" alt="">
       <h4>You're set up.</h4>
       <p style="font-size:.78rem;color:var(--ink2);margin-bottom:14px">Privacy check-up complete</p>
       <div class="set-row">Two-step login <span class="tg on"></span></div>
       <div class="set-row">Hide live location <span class="tg on"></span></div>
       <div class="set-row">Limit who can tag me <span class="tg on"></span></div>
      </div></div></div>
-    <div class="px px2 fl fl-a"><div class="float"><svg class="av" viewBox="0 0 120 120"><use href="#av-1"/></svg></div></div>
-    <div class="px px3 fl fl-b"><div class="float d2"><svg class="av" viewBox="0 0 120 120"><use href="#av-4"/></svg></div></div>
-    <div class="px px1 fl fl-c"><div class="float d3"><svg class="av" viewBox="0 0 120 120"><use href="#av-2"/></svg></div></div>
-    <div class="px px3 fl fl-d"><div class="float d2"><svg class="ic ic-lg"><use href="#ic-lock"/></svg></div></div>
-    <div class="px px2 fl fl-e"><div class="float"><svg class="ic ic-lg"><use href="#ic-chat"/></svg></div></div>
+    <div class="px px2 fl fl-a"><div class="float"><img class="av" src="images/avatars/av-1.svg" alt=""></div></div>
+    <div class="px px3 fl fl-b"><div class="float d2"><img class="av" src="images/avatars/av-4.svg" alt=""></div></div>
+    <div class="px px1 fl fl-c"><div class="float d3"><img class="av" src="images/avatars/av-2.svg" alt=""></div></div>
+    <div class="px px3 fl fl-d"><div class="float d2"><img class="ic ic-lg" src="images/icons/ic-lock.svg" alt=""></div></div>
+    <div class="px px2 fl fl-e"><div class="float"><img class="ic ic-lg" src="images/icons/ic-chat.svg" alt=""></div></div>
     <div class="px px1 fl fl-f"><div class="float d3 tagchip">Block · Mute · Report</div></div>
     <div class="px px2 fl fl-g"><div class="float tagchip lt">You are not alone</div></div>
    </div>
@@ -714,9 +108,9 @@ main,footer{position:relative;z-index:2}
   <p class="eyebrow reveal"></p>
   <p class="scrub" id="scrubText">Online harm rarely arrives all at once. It starts small: a message that feels off, a tag you never asked for, a profile that is not really you. SafeHer helps you notice it early, protect what is yours, and know exactly where to turn.</p>
   <div class="grid-3" style="margin-top:44px">
-   <article class="card reveal"><svg class="ic" aria-hidden="true"><use href="#ic-chat"/></svg><h3 style="margin-top:14px">Online harassment</h3><p>Unwanted, threatening, degrading, or repeated messages and comments can cross boundaries and cause harm.</p><button class="secondary" data-page="learn">Learn the signs</button></article>
-   <article class="card reveal d1"><svg class="ic" aria-hidden="true"><use href="#ic-eye"/></svg><h3 style="margin-top:14px">Cyberstalking</h3><p>Repeated online contact or monitoring that intimidates, pressures, or invades someone's privacy deserves attention.</p><button class="secondary" data-page="learn">Understand it</button></article>
-   <article class="card reveal d2"><svg class="ic" aria-hidden="true"><use href="#ic-key"/></svg><h3 style="margin-top:14px">Digital privacy</h3><p>Small choices, like reviewing permissions and limiting public details, can help reduce unnecessary exposure.</p><button class="secondary" data-page="learn">Protect your data</button></article>
+   <article class="card reveal"><img class="ic" src="images/icons/ic-chat.svg" alt=""><h3 style="margin-top:14px">Online harassment</h3><p>Unwanted, threatening, degrading, or repeated messages and comments can cross boundaries and cause harm.</p><button class="secondary" data-page="learn">Learn the signs</button></article>
+   <article class="card reveal d1"><img class="ic" src="images/icons/ic-eye.svg" alt=""><h3 style="margin-top:14px">Cyberstalking</h3><p>Repeated online contact or monitoring that intimidates, pressures, or invades someone's privacy deserves attention.</p><button class="secondary" data-page="learn">Understand it</button></article>
+   <article class="card reveal d2"><img class="ic" src="images/icons/ic-key.svg" alt=""><h3 style="margin-top:14px">Digital privacy</h3><p>Small choices, like reviewing permissions and limiting public details, can help reduce unnecessary exposure.</p><button class="secondary" data-page="learn">Protect your data</button></article>
   </div>
  </div>
 
@@ -725,9 +119,9 @@ main,footer{position:relative;z-index:2}
    <div class="story-copy">
     <p class="eyebrow">The routine</p>
     <h2 data-split>Three moves. <em>Any time.</em></h2>
-    <article class="story-step is-active" data-story="0"><span class="story-index"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-eye"/></svg> 01 / NOTICE</span><h3>Recognize what crosses the line.</h3><p>Online harassment, repeated unwanted contact, impersonation, and exposure of private information can affect a person's safety and privacy. You are allowed to name it.</p></article>
-    <article class="story-step" data-story="1"><span class="story-index"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-lock"/></svg> 02 / PROTECT</span><h3>Make privacy a daily practice.</h3><p>Review account settings, limit unnecessary personal details, use strong authentication, and think carefully before sharing information.</p></article>
-    <article class="story-step" data-story="2"><span class="story-index"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-heart"/></svg> 03 / REACH OUT</span><h3>You do not have to figure it out alone.</h3><p>Learn how to use platform reporting tools and find trusted Philippine support resources when you need guidance.</p></article>
+    <article class="story-step is-active" data-story="0"><span class="story-index"><img class="ic ic-sm" src="images/icons/ic-eye.svg" alt=""> 01 / NOTICE</span><h3>Recognize what crosses the line.</h3><p>Online harassment, repeated unwanted contact, impersonation, and exposure of private information can affect a person's safety and privacy. You are allowed to name it.</p></article>
+    <article class="story-step" data-story="1"><span class="story-index"><img class="ic ic-sm" src="images/icons/ic-lock.svg" alt=""> 02 / PROTECT</span><h3>Make privacy a daily practice.</h3><p>Review account settings, limit unnecessary personal details, use strong authentication, and think carefully before sharing information.</p></article>
+    <article class="story-step" data-story="2"><span class="story-index"><img class="ic ic-sm" src="images/icons/ic-heart.svg" alt=""> 03 / REACH OUT</span><h3>You do not have to figure it out alone.</h3><p>Learn how to use platform reporting tools and find trusted Philippine support resources when you need guidance.</p></article>
    </div>
    <div class="story-visual" aria-hidden="true">
     <div class="phone" id="storyPhone" data-scene="0">
@@ -763,19 +157,19 @@ main,footer{position:relative;z-index:2}
  <div class="container section">
   <div class="section-head reveal"><p class="eyebrow"></p><h2>It could be <em>anyone you know.</em></h2><p>These are illustrative examples, not real people. Each one links to a guide with practical steps.</p></div>
   <div class="grid-4">
-   <article class="card persona reveal"><svg class="av av-lg" viewBox="0 0 120 120" aria-hidden="true"><use href="#av-1"/></svg><p class="kicker">Ana · student</p><p>Classmates keep re-sharing screenshots of her private posts.</p><button class="secondary" data-page="learn">Learn about doxxing</button></article>
-   <article class="card persona reveal d1"><svg class="av av-lg" viewBox="0 0 120 120" aria-hidden="true"><use href="#av-2"/></svg><p class="kicker">Grace · office worker</p><p>A stranger keeps messaging her work account after she said stop.</p><button class="secondary" data-page="learn">Spot cyberstalking</button></article>
-   <article class="card persona reveal d2"><svg class="av av-lg" viewBox="0 0 120 120" aria-hidden="true"><use href="#av-4"/></svg><p class="kicker">Aisha · parent</p><p>A fake profile uses her photos to message relatives.</p><button class="secondary" data-page="learn">Handle impersonation</button></article>
-   <article class="card persona reveal d3"><svg class="av av-lg" viewBox="0 0 120 120" aria-hidden="true"><use href="#av-3"/></svg><p class="kicker">Bea · a friend</p><p>Someone tells her they are being harassed online and asks what to do.</p><button class="secondary" data-page="resources">Find support options</button></article>
+   <article class="card persona reveal"><img class="av av-lg" src="images/avatars/av-1.svg" alt=""><p class="kicker">Ana · student</p><p>Classmates keep re-sharing screenshots of her private posts.</p><button class="secondary" data-page="learn">Learn about doxxing</button></article>
+   <article class="card persona reveal d1"><img class="av av-lg" src="images/avatars/av-2.svg" alt=""><p class="kicker">Grace · office worker</p><p>A stranger keeps messaging her work account after she said stop.</p><button class="secondary" data-page="learn">Spot cyberstalking</button></article>
+   <article class="card persona reveal d2"><img class="av av-lg" src="images/avatars/av-4.svg" alt=""><p class="kicker">Aisha · parent</p><p>A fake profile uses her photos to message relatives.</p><button class="secondary" data-page="learn">Handle impersonation</button></article>
+   <article class="card persona reveal d3"><img class="av av-lg" src="images/avatars/av-3.svg" alt=""><p class="kicker">Bea · a friend</p><p>Someone tells her they are being harassed online and asks what to do.</p><button class="secondary" data-page="resources">Find support options</button></article>
   </div>
  </div>
 
  <div class="container section" style="padding-top:0">
   <div class="section-head reveal"><p class="eyebrow"></p><h2>Free, private, <em>and yours.</em></h2><p>Everything here runs in your browser. There is nothing to sign up for and nothing to give up.</p></div>
   <div class="grid-3">
-   <article class="card plan reveal"><svg class="ic" aria-hidden="true"><use href="#ic-spark"/></svg><p class="big">Free</p><p>Every guide, quiz, checklist, and game, with no sign-up and no paywall.</p><button class="secondary" data-page="toolkit">Open the toolkit</button></article>
-   <article class="card plan reveal d1"><svg class="ic" aria-hidden="true"><use href="#ic-lock"/></svg><p class="big">Private</p><p>Nothing you type is sent anywhere. No cookies, no trackers, no outside scripts.</p><button class="secondary" data-page="privacy">Read the policy</button></article>
-   <article class="card plan reveal d2"><svg class="ic" aria-hidden="true"><use href="#ic-heart"/></svg><p class="big">Yours</p><p>Close the tab and it is gone. Your answers belong to you, and only you.</p><button class="secondary" data-page="about">About SafeHer</button></article>
+   <article class="card plan reveal"><img class="ic" src="images/icons/ic-spark.svg" alt=""><p class="big">Free</p><p>Every guide, quiz, checklist, and game, with no sign-up and no paywall.</p><button class="secondary" data-page="toolkit">Open the toolkit</button></article>
+   <article class="card plan reveal d1"><img class="ic" src="images/icons/ic-lock.svg" alt=""><p class="big">Private</p><p>Nothing you type is sent anywhere. No cookies, no trackers, no outside scripts.</p><button class="secondary" data-page="privacy">Read the policy</button></article>
+   <article class="card plan reveal d2"><img class="ic" src="images/icons/ic-heart.svg" alt=""><p class="big">Yours</p><p>Close the tab and it is gone. Your answers belong to you, and only you.</p><button class="secondary" data-page="about">About SafeHer</button></article>
   </div>
  </div>
 
@@ -786,7 +180,7 @@ main,footer{position:relative;z-index:2}
 
  <div class="container section" style="padding-top:0">
   <div class="closing reveal">
-   <svg class="ic ic-xl float" aria-hidden="true"><use href="#ic-heart"/></svg>
+   <img class="ic ic-xl float" src="images/icons/ic-heart.svg" alt="">
    <p class="eyebrow">Your move</p>
    <h2>So take back <em>your space.</em></h2>
    <p class="clock">It is <b id="liveTime">--:--</b> right now. You could review one privacy setting, or simply learn where to turn if you ever need to.</p>
@@ -797,11 +191,11 @@ main,footer{position:relative;z-index:2}
 
 <!-- ABOUT -->
 <section class="page" id="about" aria-labelledby="about-title">
- <div class="container page-hero"><svg class="hero-sticker" aria-hidden="true"><use href="#ic-heart"/></svg><p class="eyebrow">About SafeHer</p><h1 id="about-title" data-split>Knowledge is a form of protection.</h1><p class="lead">SafeHer is a digital awareness website focused on women's online safety, privacy, and access to support.</p></div>
+ <div class="container page-hero"><img class="hero-sticker" src="images/icons/ic-heart.svg" alt=""><p class="eyebrow">About SafeHer</p><h1 id="about-title" data-split>Knowledge is a form of protection.</h1><p class="lead">SafeHer is a digital awareness website focused on women's online safety, privacy, and access to support.</p></div>
  <div class="container section" style="padding-top:10px">
   <div class="two-col">
    <article class="card card-tint reveal"><p class="kicker">Our purpose</p><h2 style="font-size:2.1rem">A safer, more informed online community.</h2><p>SafeHer aims to make digital safety information easier to understand and act on. It explains common online risks, encourages privacy-conscious habits, and points visitors toward official support channels.</p></article>
-   <article class="card reveal d1"><div class="av-stack" aria-hidden="true"><svg class="av" viewBox="0 0 120 120"><use href="#av-1"/></svg><svg class="av" viewBox="0 0 120 120"><use href="#av-2"/></svg><svg class="av" viewBox="0 0 120 120"><use href="#av-4"/></svg><svg class="av" viewBox="0 0 120 120"><use href="#av-3"/></svg></div><p class="kicker">Who it serves</p><h3>Women and girls who use digital spaces</h3><p>The website is designed for students, working professionals, parents, and other community members who want to understand online risks and learn safer digital practices. Friends, families, and educators can also use the materials to support digital safety awareness.</p><h3>Our objectives</h3><ul class="clean"><li>Recognize online harassment, cyberstalking, doxxing, and impersonation.</li><li>Build practical personal-data and account-protection habits.</li><li>Understand relevant Philippine privacy and online-safety laws.</li><li>Know where to look for credible help and reporting options.</li></ul></article>
+   <article class="card reveal d1"><div class="av-stack" aria-hidden="true"><img class="av" src="images/avatars/av-1.svg" alt=""><img class="av" src="images/avatars/av-2.svg" alt=""><img class="av" src="images/avatars/av-4.svg" alt=""><img class="av" src="images/avatars/av-3.svg" alt=""></div><p class="kicker">Who it serves</p><h3>Women and girls who use digital spaces</h3><p>The website is designed for students, working professionals, parents, and other community members who want to understand online risks and learn safer digital practices. Friends, families, and educators can also use the materials to support digital safety awareness.</p><h3>Our objectives</h3><ul class="clean"><li>Recognize online harassment, cyberstalking, doxxing, and impersonation.</li><li>Build practical personal-data and account-protection habits.</li><li>Understand relevant Philippine privacy and online-safety laws.</li><li>Know where to look for credible help and reporting options.</li></ul></article>
   </div>
   <div class="section-head reveal" style="margin-top:56px"><p class="eyebrow">Why this matters</p><h2>Online safety is a real-world issue.</h2><p>Harassment and privacy violations can affect a person's confidence, relationships, education, work, and sense of safety. Because social platforms and messaging apps are part of everyday life, digital awareness is relevant to communities anywhere.</p></div>
   <div class="grid-3">
@@ -815,14 +209,14 @@ main,footer{position:relative;z-index:2}
 
 <!-- LEARN -->
 <section class="page" id="learn" aria-labelledby="learn-title">
- <div class="container page-hero"><svg class="hero-sticker" aria-hidden="true"><use href="#ic-eye"/></svg><p class="eyebrow"></p><h1 id="learn-title" data-split>Understand the risks. Know your options.</h1><p class="lead">Explore these short guides to learn what online harm can look like and what privacy-conscious steps may help.</p></div>
+ <div class="container page-hero"><img class="hero-sticker" src="images/icons/ic-eye.svg" alt=""><p class="eyebrow"></p><h1 id="learn-title" data-split>Understand the risks. Know your options.</h1><p class="lead">Explore these short guides to learn what online harm can look like and what privacy-conscious steps may help.</p></div>
  <div class="container section" style="padding-top:8px">
   <div class="topic-list" id="topicList">
-   <article class="topic open"><h3><button class="topic-btn" aria-expanded="true" aria-controls="t1"><span class="tt"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-chat"/></svg><span>01 · Online harassment</span></span><span class="topic-icon" aria-hidden="true">+</span></button></h3><div class="topic-content" id="t1"><div class="topic-inner"><p>Online harassment can include unwanted, repeated, intimidating, humiliating, or threatening conduct through social media, messaging apps, email, games, or other digital platforms. Gender-based online sexual harassment is specifically addressed by the Philippine Safe Spaces Act (RA 11313).</p><p><strong>What you can do:</strong></p><ul class="clean"><li>Use platform tools to block, mute, restrict, or report abusive accounts.</li><li>Keep a personal record of messages, account names, dates, and URLs if it is safe to do so. Do not edit them.</li><li>Review who can comment, tag, message, or view your posts.</li><li>Reach out to someone you trust; you do not have to handle it alone.</li></ul></div></div></article>
-   <article class="topic"><h3><button class="topic-btn" aria-expanded="false" aria-controls="t2"><span class="tt"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-eye"/></svg><span>02 · Cyberstalking and repeated unwanted contact</span></span><span class="topic-icon" aria-hidden="true">+</span></button></h3><div class="topic-content" id="t2"><div class="topic-inner"><p>Cyberstalking involves repeated use of electronic communications to stalk or intimidate someone. It may include persistent unwanted messages or monitoring that invades a person's privacy. A public profile being viewed on its own does not automatically mean cyberstalking.</p><p><strong>Privacy steps:</strong></p><ul class="clean"><li>Review location-sharing settings and connected devices.</li><li>Limit who can see your activity status, friend list, and personal updates.</li><li>Do not feel pressured to respond to repeated unwanted contact.</li><li>Keep a factual record of concerning interactions when safe, and ask a trusted person or appropriate authority for guidance.</li></ul></div></div></article>
-   <article class="topic"><h3><button class="topic-btn" aria-expanded="false" aria-controls="t3"><span class="tt"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-pin"/></svg><span>03 · Doxxing and exposure of private information</span></span><span class="topic-icon" aria-hidden="true">+</span></button></h3><div class="topic-content" id="t3"><div class="topic-inner"><p>Doxxing is the exposure or distribution of someone's private identifying information without permission, often to intimidate or invite unwanted attention. Examples may include sharing a home address, private phone number, school details, or personal documents.</p><p><strong>Reduce exposure:</strong></p><ul class="clean"><li>Think carefully before posting contact details, schedules, IDs, or location clues publicly.</li><li>Check old posts and profile information that may reveal more than intended.</li><li>Ask friends to get your permission before sharing photos or identifying details about you.</li><li>If private information is posted, report it to the platform and seek help from an appropriate support channel.</li></ul></div></div></article>
-   <article class="topic"><h3><button class="topic-btn" aria-expanded="false" aria-controls="t4"><span class="tt"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-flag"/></svg><span>04 · Impersonation and fake profiles</span></span><span class="topic-icon" aria-hidden="true">+</span></button></h3><div class="topic-content" id="t4"><div class="topic-inner"><p>Impersonation happens when someone pretends to be another person or uses their identity or images in a misleading way. It can be used to damage someone's reputation, deceive contacts, or obtain information.</p><p><strong>Safer responses:</strong></p><ul class="clean"><li>Verify unusual requests through a separate, trusted communication channel.</li><li>Tell friends not to engage with suspicious accounts claiming to be you.</li><li>Report the fake profile using the platform's impersonation process.</li><li>Secure your own account with a unique password and multi-factor authentication.</li></ul></div></div></article>
-   <article class="topic"><h3><button class="topic-btn" aria-expanded="false" aria-controls="t5"><span class="tt"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-key"/></svg><span>05 · Personal data and account security</span></span><span class="topic-icon" aria-hidden="true">+</span></button></h3><div class="topic-content" id="t5"><div class="topic-inner"><p>Personal data can identify a person directly or when combined with other information. Examples include names, contact details, account identifiers, location data, photos, and information linked to a person.</p><p><strong>Good habits:</strong></p><ul class="clean"><li>Use long, unique passwords and a password manager where appropriate.</li><li>Turn on multi-factor authentication for important accounts.</li><li>Review app permissions and remove access that is no longer needed.</li><li>Keep devices, browsers, and apps updated.</li><li>Be cautious with links, attachments, quizzes, and forms asking for unnecessary information.</li></ul></div></div></article>
+   <article class="topic open"><h3><button class="topic-btn" aria-expanded="true" aria-controls="t1"><span class="tt"><img class="ic ic-sm" src="images/icons/ic-chat.svg" alt=""><span>01 · Online harassment</span></span><span class="topic-icon" aria-hidden="true">+</span></button></h3><div class="topic-content" id="t1"><div class="topic-inner"><p>Online harassment can include unwanted, repeated, intimidating, humiliating, or threatening conduct through social media, messaging apps, email, games, or other digital platforms. Gender-based online sexual harassment is specifically addressed by the Philippine Safe Spaces Act (RA 11313).</p><p><strong>What you can do:</strong></p><ul class="clean"><li>Use platform tools to block, mute, restrict, or report abusive accounts.</li><li>Keep a personal record of messages, account names, dates, and URLs if it is safe to do so. Do not edit them.</li><li>Review who can comment, tag, message, or view your posts.</li><li>Reach out to someone you trust; you do not have to handle it alone.</li></ul></div></div></article>
+   <article class="topic"><h3><button class="topic-btn" aria-expanded="false" aria-controls="t2"><span class="tt"><img class="ic ic-sm" src="images/icons/ic-eye.svg" alt=""><span>02 · Cyberstalking and repeated unwanted contact</span></span><span class="topic-icon" aria-hidden="true">+</span></button></h3><div class="topic-content" id="t2"><div class="topic-inner"><p>Cyberstalking involves repeated use of electronic communications to stalk or intimidate someone. It may include persistent unwanted messages or monitoring that invades a person's privacy. A public profile being viewed on its own does not automatically mean cyberstalking.</p><p><strong>Privacy steps:</strong></p><ul class="clean"><li>Review location-sharing settings and connected devices.</li><li>Limit who can see your activity status, friend list, and personal updates.</li><li>Do not feel pressured to respond to repeated unwanted contact.</li><li>Keep a factual record of concerning interactions when safe, and ask a trusted person or appropriate authority for guidance.</li></ul></div></div></article>
+   <article class="topic"><h3><button class="topic-btn" aria-expanded="false" aria-controls="t3"><span class="tt"><img class="ic ic-sm" src="images/icons/ic-pin.svg" alt=""><span>03 · Doxxing and exposure of private information</span></span><span class="topic-icon" aria-hidden="true">+</span></button></h3><div class="topic-content" id="t3"><div class="topic-inner"><p>Doxxing is the exposure or distribution of someone's private identifying information without permission, often to intimidate or invite unwanted attention. Examples may include sharing a home address, private phone number, school details, or personal documents.</p><p><strong>Reduce exposure:</strong></p><ul class="clean"><li>Think carefully before posting contact details, schedules, IDs, or location clues publicly.</li><li>Check old posts and profile information that may reveal more than intended.</li><li>Ask friends to get your permission before sharing photos or identifying details about you.</li><li>If private information is posted, report it to the platform and seek help from an appropriate support channel.</li></ul></div></div></article>
+   <article class="topic"><h3><button class="topic-btn" aria-expanded="false" aria-controls="t4"><span class="tt"><img class="ic ic-sm" src="images/icons/ic-flag.svg" alt=""><span>04 · Impersonation and fake profiles</span></span><span class="topic-icon" aria-hidden="true">+</span></button></h3><div class="topic-content" id="t4"><div class="topic-inner"><p>Impersonation happens when someone pretends to be another person or uses their identity or images in a misleading way. It can be used to damage someone's reputation, deceive contacts, or obtain information.</p><p><strong>Safer responses:</strong></p><ul class="clean"><li>Verify unusual requests through a separate, trusted communication channel.</li><li>Tell friends not to engage with suspicious accounts claiming to be you.</li><li>Report the fake profile using the platform's impersonation process.</li><li>Secure your own account with a unique password and multi-factor authentication.</li></ul></div></div></article>
+   <article class="topic"><h3><button class="topic-btn" aria-expanded="false" aria-controls="t5"><span class="tt"><img class="ic ic-sm" src="images/icons/ic-key.svg" alt=""><span>05 · Personal data and account security</span></span><span class="topic-icon" aria-hidden="true">+</span></button></h3><div class="topic-content" id="t5"><div class="topic-inner"><p>Personal data can identify a person directly or when combined with other information. Examples include names, contact details, account identifiers, location data, photos, and information linked to a person.</p><p><strong>Good habits:</strong></p><ul class="clean"><li>Use long, unique passwords and a password manager where appropriate.</li><li>Turn on multi-factor authentication for important accounts.</li><li>Review app permissions and remove access that is no longer needed.</li><li>Keep devices, browsers, and apps updated.</li><li>Be cautious with links, attachments, quizzes, and forms asking for unnecessary information.</li></ul></div></div></article>
   </div>
  </div>
 
@@ -863,7 +257,7 @@ main,footer{position:relative;z-index:2}
 
 <!-- TOOLKIT -->
 <section class="page" id="toolkit" aria-labelledby="toolkit-title">
- <div class="container page-hero"><svg class="hero-sticker" aria-hidden="true"><use href="#ic-spark"/></svg><p class="eyebrow"></p><h1 id="toolkit-title" data-split>Practice your digital safety skills.</h1><p class="lead">Try the knowledge check, build a privacy checklist, think through realistic scenarios, and spot red flags. These activities run in your browser and do not need an account.</p></div>
+ <div class="container page-hero"><img class="hero-sticker" src="images/icons/ic-spark.svg" alt=""><p class="eyebrow"></p><h1 id="toolkit-title" data-split>Practice your digital safety skills.</h1><p class="lead">Try the knowledge check, build a privacy checklist, think through realistic scenarios, and spot red flags. These activities run in your browser and do not need an account.</p></div>
  <div class="container section" style="padding-top:8px">
   <div class="section-head reveal"><p class="eyebrow">Activity 01</p><h2>Digital safety quiz</h2><p>Choose the best answer for each question.</p></div>
   <div class="quiz-box" id="quizBox">
@@ -924,19 +318,19 @@ main,footer{position:relative;z-index:2}
 
 <!-- RESOURCES -->
 <section class="page" id="resources" aria-labelledby="resources-title">
- <div class="container page-hero"><svg class="hero-sticker" aria-hidden="true"><use href="#ic-shield"/></svg><p class="eyebrow"></p><h1 id="resources-title" data-split>You deserve support.</h1><p class="lead">If you experience online harassment or a privacy concern, consider reaching out to a trusted person and using official reporting channels. Choose the option that fits your situation.</p></div>
+ <div class="container page-hero"><img class="hero-sticker" src="images/icons/ic-shield.svg" alt=""><p class="eyebrow"></p><h1 id="resources-title" data-split>You deserve support.</h1><p class="lead">If you experience online harassment or a privacy concern, consider reaching out to a trusted person and using official reporting channels. Choose the option that fits your situation.</p></div>
  <div class="container section" style="padding-top:8px">
   <div class="notice"><strong>If there is immediate danger:</strong> Call <strong>911</strong> or move to a safer place and ask a trusted adult or nearby person for help. SafeHer is not monitored and cannot respond to emergencies. <a href="https://ehotlines.e.gov.ph/" target="_blank" rel="noopener noreferrer" style=color:#B3263F><strong>View the Philippine government emergency hotline directory ↗</strong></a></div>
   <div class="section-head reveal" style="margin-top:36px"><p class="eyebrow">Philippine support channels</p><h2>Official places to start</h2><p>These links lead to government agency websites or official government directories. Phone numbers and service availability may change, so check the linked page before contacting an agency.</p></div>
   <div class="grid-2">
-   <article class="card resource reveal"><svg class="ic ic-card" aria-hidden="true"><use href="#ic-shield"/></svg><p class="kicker">Police · women and children</p><h3>PNP Women and Children Protection Center</h3><p>Aleng Pulis text hotline: <span class="nums">0919-7777-377 · 0966-7255-961 · 0920-9071-717</span><br>Main office: <span class="nums">(02) 8352-6690 · 7410-3213 · 7723-0401</span></p><a href="https://iacvawc.gov.ph/report-abuse/" target="_blank" rel="noopener noreferrer">PNP and VAWC reporting contacts ↗</a></article>
-   <article class="card resource reveal d1"><svg class="ic ic-card" aria-hidden="true"><use href="#ic-flag"/></svg><p class="kicker">Investigation</p><h3>NBI Anti-Violence Against Women and Children Division</h3><p>Hotline listed by IACVAWC: <span class="nums">(02) 8525-6028</span></p><a href="https://nbi.gov.ph/citizens-charter/investigative-assistance-for-victims-of-anti-violence-against-women-and-children-avawcd/" target="_blank" rel="noopener noreferrer">NBI official AVAWCD service guide ↗</a></article>
-   <article class="card resource reveal"><svg class="ic ic-card" aria-hidden="true"><use href="#ic-lock"/></svg><p class="kicker">Personal data concerns</p><h3>National Privacy Commission</h3><p>Trunkline: <span class="nums">(02) 5322-1322</span><br>Complaints: <span class="nums">Local 114 / 115 · 0970-818-0555 · 0905-506-1478</span></p><a href="https://privacy.gov.ph/contactus/" target="_blank" rel="noopener noreferrer">NPC official contact details ↗</a><br><a href="https://privacy.gov.ph/filing-a-complaint/" target="_blank" rel="noopener noreferrer">NPC complaint filing guide ↗</a></article>
-   <article class="card resource reveal d1"><svg class="ic ic-card" aria-hidden="true"><use href="#ic-key"/></svg><p class="kicker">Free legal assistance</p><h3>Public Attorney's Office</h3><p>Central Office: <span class="nums">(02) 8929-9436 · (02) 8426-2075</span><br></p><a href="https://pao.gov.ph/contact-us/" target="_blank" rel="noopener noreferrer">PAO official contact directory ↗</a></article>
-   <article class="card resource reveal d2"><svg class="ic ic-card" aria-hidden="true"><use href="#ic-heart"/></svg><p class="kicker">Emotional support · 24/7</p><h3>National Center for Mental Health</h3><p>Crisis hotline: <span class="nums">1553</span><br>Mobile: <span class="nums">0917-899-8727 · 0966-351-4518 · 0908-639-2672</span></p><a href="https://ncmh.gov.ph/contact-us/" target="_blank" rel="noopener noreferrer">NCMH official hotline advisory ↗</a></article>
-   <article class="card resource reveal"><svg class="ic ic-card" aria-hidden="true"><use href="#ic-phone"/></svg><p class="kicker">Referral assistance</p><h3>Philippine Commission on Women / IACVAWC</h3><p>VAW Referral Service: <span class="nums">0917-867-1907</span><br>IACVAWC Secretariat: <span class="nums">0945-455-8121</span></p><a href="https://iacvawc.gov.ph/contact-us/" target="_blank" rel="noopener noreferrer">PCW / IACVAWC referral contact page ↗</a></article>
-   <article class="card resource reveal d1"><svg class="ic ic-card" aria-hidden="true"><use href="#ic-pin"/></svg><p class="kicker">Nearby support</p><h3>Barangay VAW Desk / Local Social Welfare Office</h3><p>Ask your barangay hall, nearest police station, or city/municipal social welfare office about local assistance and referrals. You can also review the PCW's guidance on where to seek help.</p><a href="https://pcw.gov.ph/community-forum/where-can-i-seek-help/" target="_blank" rel="noopener noreferrer">PCW guide to where to seek help ↗</a></article>
-   <article class="card resource reveal d2"><svg class="ic ic-card" aria-hidden="true"><use href="#ic-phone"/></svg><p class="kicker">Emergency assistance</p><h3>Philippine Government Emergency Hotlines</h3><p>For immediate danger, call <span class="nums">911</span>. The official directory lists government emergency and support hotlines.</p><a href="https://ehotlines.e.gov.ph/" target="_blank" rel="noopener noreferrer">Open the government hotline directory ↗</a></article>
+   <article class="card resource reveal"><img class="ic ic-card" src="images/icons/ic-shield.svg" alt=""><p class="kicker">Police · women and children</p><h3>PNP Women and Children Protection Center</h3><p>Aleng Pulis text hotline: <span class="nums">0919-7777-377 · 0966-7255-961 · 0920-9071-717</span><br>Main office: <span class="nums">(02) 8352-6690 · 7410-3213 · 7723-0401</span></p><a href="https://iacvawc.gov.ph/report-abuse/" target="_blank" rel="noopener noreferrer">PNP and VAWC reporting contacts ↗</a></article>
+   <article class="card resource reveal d1"><img class="ic ic-card" src="images/icons/ic-flag.svg" alt=""><p class="kicker">Investigation</p><h3>NBI Anti-Violence Against Women and Children Division</h3><p>Hotline listed by IACVAWC: <span class="nums">(02) 8525-6028</span></p><a href="https://nbi.gov.ph/citizens-charter/investigative-assistance-for-victims-of-anti-violence-against-women-and-children-avawcd/" target="_blank" rel="noopener noreferrer">NBI official AVAWCD service guide ↗</a></article>
+   <article class="card resource reveal"><img class="ic ic-card" src="images/icons/ic-lock.svg" alt=""><p class="kicker">Personal data concerns</p><h3>National Privacy Commission</h3><p>Trunkline: <span class="nums">(02) 5322-1322</span><br>Complaints: <span class="nums">Local 114 / 115 · 0970-818-0555 · 0905-506-1478</span></p><a href="https://privacy.gov.ph/contactus/" target="_blank" rel="noopener noreferrer">NPC official contact details ↗</a><br><a href="https://privacy.gov.ph/filing-a-complaint/" target="_blank" rel="noopener noreferrer">NPC complaint filing guide ↗</a></article>
+   <article class="card resource reveal d1"><img class="ic ic-card" src="images/icons/ic-key.svg" alt=""><p class="kicker">Free legal assistance</p><h3>Public Attorney's Office</h3><p>Central Office: <span class="nums">(02) 8929-9436 · (02) 8426-2075</span><br></p><a href="https://pao.gov.ph/contact-us/" target="_blank" rel="noopener noreferrer">PAO official contact directory ↗</a></article>
+   <article class="card resource reveal d2"><img class="ic ic-card" src="images/icons/ic-heart.svg" alt=""><p class="kicker">Emotional support · 24/7</p><h3>National Center for Mental Health</h3><p>Crisis hotline: <span class="nums">1553</span><br>Mobile: <span class="nums">0917-899-8727 · 0966-351-4518 · 0908-639-2672</span></p><a href="https://ncmh.gov.ph/contact-us/" target="_blank" rel="noopener noreferrer">NCMH official hotline advisory ↗</a></article>
+   <article class="card resource reveal"><img class="ic ic-card" src="images/icons/ic-phone.svg" alt=""><p class="kicker">Referral assistance</p><h3>Philippine Commission on Women / IACVAWC</h3><p>VAW Referral Service: <span class="nums">0917-867-1907</span><br>IACVAWC Secretariat: <span class="nums">0945-455-8121</span></p><a href="https://iacvawc.gov.ph/contact-us/" target="_blank" rel="noopener noreferrer">PCW / IACVAWC referral contact page ↗</a></article>
+   <article class="card resource reveal d1"><img class="ic ic-card" src="images/icons/ic-pin.svg" alt=""><p class="kicker">Nearby support</p><h3>Barangay VAW Desk / Local Social Welfare Office</h3><p>Ask your barangay hall, nearest police station, or city/municipal social welfare office about local assistance and referrals. You can also review the PCW's guidance on where to seek help.</p><a href="https://pcw.gov.ph/community-forum/where-can-i-seek-help/" target="_blank" rel="noopener noreferrer">PCW guide to where to seek help ↗</a></article>
+   <article class="card resource reveal d2"><img class="ic ic-card" src="images/icons/ic-phone.svg" alt=""><p class="kicker">Emergency assistance</p><h3>Philippine Government Emergency Hotlines</h3><p>For immediate danger, call <span class="nums">911</span>. The official directory lists government emergency and support hotlines.</p><a href="https://ehotlines.e.gov.ph/" target="_blank" rel="noopener noreferrer">Open the government hotline directory ↗</a></article>
   </div>
   <p class="small muted" style="margin-top:18px">Contact details can change. Check the linked official agency page for the latest information before calling. SafeHer is an educational website and is not an emergency response or reporting service.</p>
   <div class="section-head reveal" style="margin-top:60px"><p class="eyebrow">If you decide to report</p><h2>Helpful preparation reminders</h2></div>
@@ -952,7 +346,7 @@ main,footer{position:relative;z-index:2}
 
 <!-- PRIVACY -->
 <section class="page" id="privacy" aria-labelledby="privacy-title">
- <div class="container page-hero"><svg class="hero-sticker" aria-hidden="true"><use href="#ic-lock"/></svg><p class="eyebrow">Transparency matters</p><h1 id="privacy-title" data-split>SafeHer privacy policy.</h1><p class="lead">This student demonstration is designed to work without collecting visitors' personal information.</p></div>
+ <div class="container page-hero"><img class="hero-sticker" src="images/icons/ic-lock.svg" alt=""><p class="eyebrow">Transparency matters</p><h1 id="privacy-title" data-split>SafeHer privacy policy.</h1><p class="lead">This student demonstration is designed to work without collecting visitors' personal information.</p></div>
  <div class="container section" style="padding-top:8px">
   <div class="two-col">
    <article class="card card-tint reveal"><p class="kicker">At a glance</p><h2 style="font-size:2rem">Your information stays with you.</h2><p>The quiz, checklist, scenario activities, and red-flag activity run locally in the browser. They do not create an account or send information to a server.</p></article>
@@ -971,693 +365,19 @@ main,footer{position:relative;z-index:2}
  <div class="container">
   <div class="footer-grid">
    <div><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><path d="M20 3.5 34 8.5v10.8c0 8.5-5.7 14.2-14 17.2C11.7 33.5 6 27.8 6 19.3V8.5z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M26.3 12.7c-1.4-1.5-3.4-2.2-5.9-2.2-3.8 0-6.3 1.8-6.3 4.7 0 6.8 12.2 3.2 12.2 9.7 0 3-2.6 5-6.6 5-2.7 0-5.2-.9-7-2.8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></span> SafeHer</a><p class="muted" style="margin-top:12px;max-width:260px">Your digital space. Your rules. Digital safety awareness for women and girls.</p></div>
-   <div class="fcol"><h4><svg class="ic ic-xs" aria-hidden="true"><use href="#ic-eye"/></svg> Learn</h4><ul><li><button class="flink" data-page="learn">Online harassment</button></li><li><button class="flink" data-page="learn">Cyberstalking</button></li><li><button class="flink" data-page="learn">Doxxing</button></li><li><button class="flink" data-page="learn">Impersonation</button></li><li><button class="flink" data-page="learn">Philippine laws</button></li></ul></div>
-   <div class="fcol"><h4><svg class="ic ic-xs" aria-hidden="true"><use href="#ic-spark"/></svg> Toolkit</h4><ul><li><button class="flink" data-page="toolkit">Safety quiz</button></li><li><button class="flink" data-page="toolkit">Privacy check-up</button></li><li><button class="flink" data-page="toolkit">Scenarios</button></li><li><button class="flink" data-page="toolkit">Red flag or fine?</button></li></ul></div>
-   <div class="fcol"><h4><svg class="ic ic-xs" aria-hidden="true"><use href="#ic-lock"/></svg> Your data</h4><ul><li>Nothing collected</li><li>No cookies or trackers</li><li>Everything stays local</li><li>Never sold or shared</li><li><button class="flink" data-page="privacy">Privacy policy</button></li></ul></div>
-   <div class="fcol"><h4><svg class="ic ic-xs" aria-hidden="true"><use href="#ic-heart"/></svg> Help</h4><ul><li><button class="flink" data-page="resources">Emergency: 911</button></li><li><button class="flink" data-page="resources">Police and NBI</button></li><li><button class="flink" data-page="resources">Mental health line</button></li><li><button class="flink" data-page="resources">Get help</button></li><li><button class="flink" data-page="about">About</button></li></ul></div>
+   <div class="fcol"><h4><img class="ic ic-xs" src="images/icons/ic-eye.svg" alt=""> Learn</h4><ul><li><button class="flink" data-page="learn">Online harassment</button></li><li><button class="flink" data-page="learn">Cyberstalking</button></li><li><button class="flink" data-page="learn">Doxxing</button></li><li><button class="flink" data-page="learn">Impersonation</button></li><li><button class="flink" data-page="learn">Philippine laws</button></li></ul></div>
+   <div class="fcol"><h4><img class="ic ic-xs" src="images/icons/ic-spark.svg" alt=""> Toolkit</h4><ul><li><button class="flink" data-page="toolkit">Safety quiz</button></li><li><button class="flink" data-page="toolkit">Privacy check-up</button></li><li><button class="flink" data-page="toolkit">Scenarios</button></li><li><button class="flink" data-page="toolkit">Red flag or fine?</button></li></ul></div>
+   <div class="fcol"><h4><img class="ic ic-xs" src="images/icons/ic-lock.svg" alt=""> Your data</h4><ul><li>Nothing collected</li><li>No cookies or trackers</li><li>Everything stays local</li><li>Never sold or shared</li><li><button class="flink" data-page="privacy">Privacy policy</button></li></ul></div>
+   <div class="fcol"><h4><img class="ic ic-xs" src="images/icons/ic-heart.svg" alt=""> Help</h4><ul><li><button class="flink" data-page="resources">Emergency: 911</button></li><li><button class="flink" data-page="resources">Police and NBI</button></li><li><button class="flink" data-page="resources">Mental health line</button></li><li><button class="flink" data-page="resources">Get help</button></li><li><button class="flink" data-page="about">About</button></li></ul></div>
   </div>
   <div class="footer-note"><span>SafeHer is an educational student project. It is not a law-enforcement agency, legal service, counselling service, or emergency-response system. People shown are illustrations, not real individuals.</span><span>© 2026 SafeHer - BSIT-4D G9</span></div>
  </div>
 </footer>
 
-<script>
-"use strict";
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const $ = id => document.getElementById(id);
-
-
-/* ---------- Accessible theme toggle ---------- */
-(function(){
-  const root = document.documentElement, toggle = $("themeToggle");
-  if(!toggle) return;
-  function apply(theme){
-    const dark = theme === "dark";
-    root.dataset.theme = dark ? "dark" : "light";
-    toggle.setAttribute("aria-pressed", String(dark));
-    toggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
-    const icon = toggle.querySelector(".theme-icon"), label = toggle.querySelector(".theme-label");
-    if(icon) icon.textContent = dark ? "☀" : "☾";
-    if(label) label.textContent = dark ? "Light mode" : "Dark mode";
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if(meta) meta.setAttribute("content", dark ? "#17141d" : "#FFF4F5");
-  }
-  // Always start in light mode when the website is opened.
-  apply("light");
-  toggle.addEventListener("click", () => {
-    const next = root.dataset.theme === "dark" ? "light" : "dark";
-    apply(next);
-  });
-})();
-
-/* ---------- Ambient floating particles (decorative, pointer-safe) ---------- */
-(function(){
-  const layer = $("ambientLayer");
-  if(!layer || reduceMotion || window.matchMedia("(max-width: 620px)").matches) return;
-  const count = window.matchMedia("(max-width: 900px)").matches ? 12 : 20;
-  const palette = ["rgba(242,139,169,.8)","rgba(177,153,226,.8)","rgba(255,194,157,.8)"];
-  for(let i=0;i<count;i++){
-    const el = document.createElement("span");
-    const heart = i % 9 === 4;
-    el.className = "ambient-particle" + (heart ? " heart" : "");
-    el.style.setProperty("--x", (4 + Math.random()*92).toFixed(1) + "%");
-    el.style.setProperty("--y", (18 + Math.random()*76).toFixed(1) + "%");
-    el.style.setProperty("--size", heart ? (8 + Math.random()*6).toFixed(0) + "px" : (3 + Math.random()*5).toFixed(1) + "px");
-    el.style.setProperty("--time", (17 + Math.random()*19).toFixed(1) + "s");
-    el.style.setProperty("--delay", (-Math.random()*28).toFixed(1) + "s");
-    el.style.setProperty("--dx", (-42 + Math.random()*84).toFixed(0) + "px");
-    const c = palette[i % palette.length];
-    el.style.setProperty("--particle-color", c);
-    el.style.setProperty("--particle-glow", c.replace(/\.8\)/, ".34)"));
-    layer.append(el);
-  }
-})();
-
-/* ---------- Loader ---------- */
-(function(){
-  const root = document.documentElement, loader = $("loader");
-  const finish = () => { root.classList.remove("is-loading"); };
-  if(!loader){ finish(); return; }
-  const bar = $("loaderBar"), pct = $("loaderPct");
-  const dur = reduceMotion ? 100 : 1100, start = performance.now();
-  function tick(now){
-    const t = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - t, 3);
-    bar.style.width = (e * 100) + "%"; pct.textContent = Math.round(e * 100);
-    if(t < 1) requestAnimationFrame(tick);
-    else { loader.classList.add("done"); setTimeout(finish, 600); }
-  }
-  requestAnimationFrame(tick);
-})();
-
-/* ---------- Word-by-word headline reveal ---------- */
-let wordCount = 0;
-function splitNode(node){
-  [...node.childNodes].forEach(child => {
-    if(child.nodeType === 3){
-      const frag = document.createDocumentFragment();
-      child.textContent.split(/(\s+)/).forEach(part => {
-        if(!part) return;
-        if(/^\s+$/.test(part)){ frag.append(document.createTextNode(" ")); return; }
-        const outer = document.createElement("span"); outer.className = "w";
-        const inner = document.createElement("span"); inner.textContent = part;
-        inner.style.setProperty("--i", wordCount++);
-        outer.append(inner); frag.append(outer);
-      });
-      child.replaceWith(frag);
-    } else if(child.nodeType === 1 && child.tagName !== "BR"){
-      splitNode(child);
-    }
-  });
-}
-document.querySelectorAll("[data-split]").forEach(el => { wordCount = 0; splitNode(el); });
-
-/* ---------- Navigation ---------- */
-const pages = [...document.querySelectorAll(".page")];
-const nav = $("mainNav"), menuToggle = $("menuToggle"), header = $("siteHeader");
-function showPage(id, fromHash){
-  const target = $(id);
-  if(!target || !target.classList.contains("page")) return;
-  pages.forEach(p => p.classList.toggle("active", p.id === id));
-  document.querySelectorAll("nav .nav-btn").forEach(b => {
-    if(b.dataset.page === id) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
-  });
-  nav.classList.remove("open"); menuToggle.setAttribute("aria-expanded", "false");
-  if(location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
-  window.scrollTo({top:0, behavior:"auto"});
-  const h1 = target.querySelector("h1");
-  if(h1 && !fromHash){ h1.setAttribute("tabindex", "-1"); h1.focus({preventScroll:true}); }
-  document.dispatchEvent(new CustomEvent("pagechange", {detail:id}));
-}
-document.querySelectorAll("[data-page]").forEach(b => b.addEventListener("click", () => showPage(b.dataset.page)));
-menuToggle.addEventListener("click", () => { const o = nav.classList.toggle("open"); menuToggle.setAttribute("aria-expanded", String(o)); });
-window.addEventListener("hashchange", () => showPage(location.hash.slice(1) || "home", true));
-if(location.hash && $(location.hash.slice(1))?.classList.contains("page")) showPage(location.hash.slice(1), true);
-document.addEventListener("keydown", e => { if(e.key === "Escape" && nav.classList.contains("open")){ nav.classList.remove("open"); menuToggle.setAttribute("aria-expanded", "false"); menuToggle.focus(); }});
-
-/* ---------- Scroll progress ---------- */
-const progressBar = $("scrollProgressBar");
-function onScroll(){
-  const max = document.documentElement.scrollHeight - innerHeight, y = scrollY;
-  progressBar.style.width = (max > 0 ? y / max * 100 : 0) + "%";
-}
-addEventListener("scroll", onScroll, {passive:true}); addEventListener("resize", onScroll); onScroll();
-
-/* ---------- Sticker icons + marquee ---------- */
-function stickerIcon(id, cls){
-  const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"), u = document.createElementNS(NS, "use");
-  svg.setAttribute("class", cls); svg.setAttribute("aria-hidden", "true"); u.setAttribute("href", "#" + id); svg.append(u); return svg;
-}
-(function(){
-  const items = [["Notice","ic-eye"],["Block","ic-shield"],["Mute","ic-bell"],["Report","ic-flag"],["Protect","ic-lock"],["Speak up","ic-chat"],["Reach out","ic-heart"]];
-  const track = $("marqueeTrack");
-  for(let round = 0; round < 2; round++){
-    items.forEach(([word, icon]) => {
-      const mw = document.createElement("span"); mw.className = "mw";
-      const t = document.createElement("span"); t.textContent = word;
-      mw.append(t, stickerIcon(icon, "ic")); track.append(mw);
-    });
-  }
-})();
-
-/* ---------- Hero: dot field that reacts to the cursor + soft parallax ---------- */
-(function(){
-  const hero = $("hero"), cv = $("dotField");
-  if(!hero || !cv) return;
-  const ctx = cv.getContext("2d");
-  let w = 0, h = 0, gap = 30, mx = -999, my = -999, tx = -999, ty = -999, raf = 0;
-  function draw(){
-    ctx.clearRect(0, 0, w, h);
-    const R = 170;
-    for(let y = gap / 2; y < h; y += gap){
-      for(let x = gap / 2; x < w; x += gap){
-        const dx = x - mx, dy = y - my, d = Math.sqrt(dx * dx + dy * dy);
-        const t = d < R ? 1 - d / R : 0;
-        ctx.fillStyle = t > 0 ? "rgba(224,69,92," + (.2 + t * .65) + ")" : "rgba(27,23,25,.14)";
-        ctx.beginPath(); ctx.arc(x, y, 1.3 + t * 3.8, 0, 6.2832); ctx.fill();
-      }
-    }
-  }
-  function size(){
-    const r = hero.getBoundingClientRect(); if(!r.width) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = r.width; h = r.height; cv.width = w * dpr; cv.height = h * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw();
-  }
-  function loop(){
-    mx += (tx - mx) * .16; my += (ty - my) * .16; draw();
-    raf = (Math.abs(tx - mx) > .5 || Math.abs(ty - my) > .5) ? requestAnimationFrame(loop) : 0;
-  }
-  if("ResizeObserver" in window) new ResizeObserver(size).observe(hero); else addEventListener("resize", size);
-  size();
-  if(reduceMotion) return;
-  hero.addEventListener("pointermove", e => {
-    const r = hero.getBoundingClientRect();
-    tx = e.clientX - r.left; ty = e.clientY - r.top;
-    if(mx < -900){ mx = tx; my = ty; }
-    hero.style.setProperty("--mx", ((tx / r.width) * 2 - 1).toFixed(3));
-    hero.style.setProperty("--my", ((ty / r.height) * 2 - 1).toFixed(3));
-    if(!raf) raf = requestAnimationFrame(loop);
-  });
-  hero.addEventListener("pointerleave", () => { cancelAnimationFrame(raf); raf = 0; mx = my = tx = ty = -999; hero.style.setProperty("--mx", 0); hero.style.setProperty("--my", 0); draw(); });
-})();
-
-/* ---------- Site-wide cursor-reactive dot field ---------- */
-(function(){
- const canvas=$("globalDotField");if(!canvas)return;
- const ctx=canvas.getContext("2d");
- let width=0,height=0,dpr=1,px=-1000,py=-1000,targetX=-1000,targetY=-1000,frame=0;
- const spacing=34,radius=155;
- function resize(){
-  dpr=Math.min(window.devicePixelRatio||1,2);width=innerWidth;height=innerHeight;
-  canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
-  ctx.setTransform(dpr,0,0,dpr,0,0);draw();
- }
- function draw(){
-  ctx.clearRect(0,0,width,height);
-  for(let y=spacing/2;y<height;y+=spacing)for(let x=spacing/2;x<width;x+=spacing){
-   const distance=Math.hypot(x-px,y-py),strength=distance<radius?1-distance/radius:0;
-   ctx.beginPath();ctx.arc(x,y,1.05+strength*3.2,0,Math.PI*2);
-   ctx.fillStyle=strength>0?"rgba(224,69,92,"+(.10+strength*.42)+")":"rgba(125,91,115,.10)";ctx.fill();
-  }
- }
- function animate(){
-  px+=(targetX-px)*.18;py+=(targetY-py)*.18;draw();
-  if(Math.abs(targetX-px)>.5||Math.abs(targetY-py)>.5)frame=requestAnimationFrame(animate);else frame=0;
- }
- resize();addEventListener("resize",resize,{passive:true});
- if(reduceMotion||matchMedia("(hover:none)").matches)return;
- addEventListener("pointermove",e=>{targetX=e.clientX;targetY=e.clientY;if(!frame)frame=requestAnimationFrame(animate);},{passive:true});
- addEventListener("pointerleave",()=>{targetX=-1000;targetY=-1000;if(!frame)frame=requestAnimationFrame(animate);});
-})();
-
-/* ---------- Reveals + counters ---------- */
-const revealEls = document.querySelectorAll(".reveal");
-if("IntersectionObserver" in window){
-  const io = new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting){ en.target.classList.add("is-visible"); io.unobserve(en.target); }}), {threshold:.12, rootMargin:"0px 0px -30px 0px"});
-  revealEls.forEach(el => io.observe(el));
-} else {
-  revealEls.forEach(el => el.classList.add("is-visible"));
-}
-
-/* ---------- Story section: scroll drives the phone scene ---------- */
-(function(){
-  const steps = [...document.querySelectorAll(".story-step")], phone = $("storyPhone");
-  if(!steps.length || !phone || !("IntersectionObserver" in window)) return;
-  const so = new IntersectionObserver(es => es.forEach(en => {
-    if(!en.isIntersecting) return;
-    const i = Number(en.target.dataset.story);
-    steps.forEach((s, k) => s.classList.toggle("is-active", k === i));
-    phone.dataset.scene = String(i);
-  }), {threshold:.6, rootMargin:"-10% 0px -25% 0px"});
-  steps.forEach(s => so.observe(s));
-})();
-
-/* ---------- Accordion ---------- */
-document.querySelectorAll(".topic-btn").forEach(btn => btn.addEventListener("click", () => {
-  const topic = btn.closest(".topic"), open = topic.classList.toggle("open");
-  btn.setAttribute("aria-expanded", String(open));
-}));
-
-/* ---------- RA 10173 rights ---------- */
-(function(){
-  const rights = [
-   ["Be informed","You have the right to know whether your personal data will be, is being, or was processed, including why and how."],
-   ["Access","You may ask for reasonable access to the personal data an organization holds about you."],
-   ["Object","You may object to certain kinds of processing, and you can withhold or withdraw consent where consent is the basis."],
-   ["Correct","You may dispute inaccurate or outdated personal data and ask for it to be corrected."],
-   ["Erase or block","Under certain conditions, such as data that is unlawfully obtained or no longer needed, you may ask for it to be suspended, blocked, removed, or destroyed."],
-   ["Damages","You may be entitled to compensation if you suffer harm from inaccurate, false, unlawfully obtained, or unauthorized use of your data."],
-   ["Data portability","Where data is processed electronically, you may obtain a copy in a commonly used electronic format."],
-   ["File a complaint","You may bring a privacy complaint to the National Privacy Commission."]
-  ];
-  const box = $("rightsChips"), panel = $("rightsPanel");
-  rights.forEach(([name, text]) => {
-    const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = name; b.setAttribute("aria-pressed", "false");
-    b.addEventListener("click", () => {
-      box.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c === b)));
-      panel.replaceChildren();
-      const t = document.createElement("strong"); t.textContent = name + ". ";
-      panel.append(t, document.createTextNode(text));
-      panel.classList.remove("pop"); void panel.offsetWidth; panel.classList.add("pop");
-    });
-    box.append(b);
-  });
-})();
-
-/* ---------- Quiz ---------- */
-const questionBank = [
- {q:"Which is a good first step when you receive repeated unwanted messages?",a:["Share your password with the sender","Use platform safety tools and consider keeping relevant records if safe","Reply with your home address"],correct:1,why:"You can avoid engaging, use block/report tools, and keep relevant records if it is safe."},
- {q:"What does multi-factor authentication add to an account?",a:["An additional verification step","A public profile","A way to share passwords"],correct:0,why:"It adds another verification step beyond the password."},
- {q:"Which item is generally best kept off a public profile?",a:["A favorite movie","A public hobby","Your home address and daily routine"],correct:2,why:"A home address and routine can expose sensitive personal details."},
- {q:"Which Philippine law establishes a framework for protecting personal information?",a:["RA 10173 – Data Privacy Act of 2012","RA 9003 – Ecological Solid Waste Management Act","RA 8749 – Clean Air Act"],correct:0,why:"RA 10173 is the Data Privacy Act of 2012."},
- {q:"What should you do before sharing another person's private photo?",a:["Post it if the account is public","Ask for their permission","Send it to a group chat first"],correct:1,why:"Respect consent and the other person's privacy before sharing."},
- {q:"What is doxxing?",a:["Exposing someone's private identifying information without permission","Updating an app","Creating a strong password"],correct:0,why:"Doxxing is the exposure of private identifying information, often without consent."},
- {q:"A stranger sends a link promising a prize and asks you to sign in. What is safest?",a:["Open it and enter your password","Forward it to friends","Avoid the link and verify through the official website or app"],correct:2,why:"Unexpected prize links can be phishing attempts. Verify using an official channel."},
- {q:"Why should you use a different password for each important account?",a:["It makes every account public","A breach of one account is less likely to expose the others","It removes the need for updates"],correct:1,why:"Unique passwords help prevent one compromised password from unlocking multiple accounts."},
- {q:"What is a safer way to share your live location?",a:["Share it publicly all day","Share it only with a trusted person when needed and review access","Add it to every public post"],correct:1,why:"Limit location sharing to trusted people and only for as long as necessary."},
- {q:"What should you do if a message asks for your one-time login code?",a:["Keep the code private","Send it if the profile looks official","Post it in a group chat"],correct:0,why:"Never share one-time codes. Legitimate support should not need you to disclose them."},
- {q:"Which setting can help limit unwanted contact on social media?",a:["Making all details public","Allowing messages from everyone","Restricting who can message or tag you"],correct:2,why:"Message, mention, and tag controls can reduce unwanted contact."},
- {q:"What is phishing?",a:["A trick to get sensitive information by pretending to be trustworthy","A privacy setting","A secure backup method"],correct:0,why:"Phishing uses deceptive messages or websites to steal information."},
- {q:"If someone creates a fake profile using your photos, what is a useful step?",a:["Send them your account password","Report the profile through the platform's impersonation process","Share your private documents with them"],correct:1,why:"Use the platform's official impersonation reporting process and alert trusted contacts."},
- {q:"Why review app permissions?",a:["To give every app unlimited access","To make the phone slower","To check whether apps access more data or features than they need"],correct:2,why:"Reviewing permissions helps limit unnecessary access to your camera, microphone, contacts, or location."},
- {q:"What is a strong password practice?",a:["Use a long, unique password for each account","Use your birthday everywhere","Reuse a short password"],correct:0,why:"Long, unique passwords reduce the impact of password guessing and reuse."},
- {q:"What should you do before posting a photo that includes a friend?",a:["Assume they will be fine with it","Consider asking their permission","Tag their workplace and school"],correct:1,why:"Asking first respects their privacy and personal boundaries."},
- {q:"Which is an example of personal information?",a:["A general weather report","A public holiday date","A phone number linked to a person"],correct:2,why:"A phone number can identify or contact a person and should be handled carefully."},
- {q:"What is the safest response to an unexpected attachment from an unknown sender?",a:["Open it immediately","Be cautious and verify the sender before opening","Download it on every device"],correct:1,why:"Unexpected attachments may contain harmful content. Verify the sender first."},
- {q:"What does a private account setting generally do?",a:["Limits who can view certain posts or profile content","Guarantees no one can take screenshots","Makes passwords unnecessary"],correct:0,why:"Private settings can limit the audience, but they cannot prevent all copying or screenshots."},
- {q:"What should you do if you think an account has been accessed by someone else?",a:["Ignore all security alerts","Share your password with a friend","Use the official recovery process and change the password from a trusted device"],correct:2,why:"Use official account recovery, update credentials, and review active sessions."},
- {q:"Which action helps protect a device?",a:["Install updates from official sources","Ignore all updates forever","Install unknown files sent by strangers"],correct:0,why:"Updates often include security fixes. Get them through official sources."},
- {q:"What is cyberstalking generally associated with?",a:["A single friendly comment","Repeated electronic contact or monitoring that intimidates or invades privacy","Changing a profile picture"],correct:1,why:"Repeated unwanted digital contact or monitoring can be a warning sign; context matters."},
- {q:"If someone threatens to publish private information, what is a safer approach?",a:["Send more private information","Pay or comply immediately without seeking help","Avoid escalating, keep relevant details if safe, and seek trusted or official support"],correct:2,why:"You do not have to handle threats alone. Consider trusted support and appropriate reporting channels."},
- {q:"Why should you check the audience before posting?",a:["Different audiences may see or share the content","It automatically deletes the post","It makes the account anonymous"],correct:0,why:"Checking the audience helps you make an informed choice about who can see your post."},
- {q:"Which is a safer way to access a bank or social media account?",a:["Use a link from an unsolicited message","Type the known official address or use the official app","Use a public computer and save the password"],correct:1,why:"Going directly to the official site or app helps avoid lookalike phishing pages."},
- {q:"What is the purpose of blocking an account?",a:["To give it your details","To guarantee it cannot create another account","To limit that account's ability to contact or interact with you on the platform"],correct:2,why:"Blocking can limit contact on that platform, though it cannot guarantee the person will not use another account."},
- {q:"What is a good way to handle a suspicious friend request?",a:["Check whether you know the person and verify through another channel if unsure","Accept every request","Send your location first"],correct:0,why:"Check the profile and verify identity before connecting or sharing information."},
- {q:"What should you do with old apps you no longer use?",a:["Give them your login details","Remove them and review any account access they had","Keep all permissions enabled"],correct:1,why:"Removing unused apps and revoking unnecessary access can reduce exposure."},
- {q:"What does consent mean when sharing someone's personal content?",a:["They once followed you","Their account is public","They have freely agreed to that specific sharing"],correct:2,why:"Consent should be clear and relevant to the content and intended audience."},
- {q:"Which is a safer way to store important account recovery codes?",a:["Keep them in a secure place that others cannot access","Post them in a public note","Send them to unknown contacts"],correct:0,why:"Recovery codes should be kept private and stored securely."},
- {q:"What should you do if a website asks for information that seems unrelated to its service?",a:["Provide everything requested","Pause and check why it is needed before sharing","Use someone else's identity"],correct:1,why:"Share only information that is necessary and understand the purpose before submitting it."},
- {q:"Which statement about screenshots is accurate?",a:["Private accounts prevent screenshots","Screenshots always notify the person","A viewer may still capture or copy content, so share thoughtfully"],correct:2,why:"Privacy settings help control access but cannot guarantee that content will not be copied."},
- {q:"What is a good step after using a shared computer?",a:["Log out and avoid saving passwords","Leave your account open","Save your password in the browser for the next user"],correct:0,why:"Log out, close private sessions, and do not save credentials on shared devices."},
- {q:"What does the Safe Spaces Act (RA 11313) address in part?",a:["Only road safety","Gender-based sexual harassment, including specified forms online","Only environmental protection"],correct:1,why:"RA 11313 addresses gender-based sexual harassment in public spaces, online, workplaces, and educational or training institutions."},
- {q:"If an online post reveals your home address, what is a sensible next step?",a:["Share the post more widely","Reply with additional identifying details","Report the content to the platform and seek trusted or official help"],correct:2,why:"Report the exposure and seek help. Avoid amplifying the private information."},
- {q:"Why is it useful to keep software and apps updated?",a:["Updates can fix known security weaknesses","Updates make all scams impossible","Updates automatically make every profile private"],correct:0,why:"Updates can patch vulnerabilities, though they cannot eliminate every online risk."},
- {q:"Which information should you avoid sharing with someone you have only just met online?",a:["A general interest in music","Passwords, verification codes, or sensitive identity details","A public link to a favorite film"],correct:1,why:"Keep passwords, verification codes, and sensitive identity information private."},
- {q:"What is the best way to verify a message supposedly from a government agency?",a:["Click the message's urgent link","Reply with your ID number","Find the agency's official contact details independently and check with them"],correct:2,why:"Use independently found official contact information instead of trusting unexpected links."},
- {q:"What is one reason to review tagged posts?",a:["Tags can reveal associations or content you did not intend to make visible","Tags always hide your identity","Tags replace account passwords"],correct:0,why:"Reviewing tags can help you manage what appears on your profile and who can connect your account to content."},
- {q:"If a friend tells you they are being harassed online, how can you support them?",a:["Blame them for posting online","Listen without judgment and help them find trusted support if they want it","Forward the messages to everyone"],correct:1,why:"Listen, respect their choices, and help them access trusted support without spreading private material."},
-  {q:"What should you check before allowing an app to access your location?",a:["Whether location access is needed for the app's purpose", "Whether the app has the brightest icon", "Whether all other apps allow it"],correct:0,why:"Grant location access only when needed, and choose the least access that works."},
-  {q:"What is a safer response to a password-reset email you did not request?",a:["Click every link in the email", "Ignore the message and check account security through the official app or website", "Reply with your current password"],correct:1,why:"Check through an independently opened official channel, not an unexpected link."},
-  {q:"Why should you review active login sessions?",a:["To see whether an unfamiliar device or session has access", "To make your profile public", "To share your login history with strangers"],correct:0,why:"Reviewing sessions can help you spot and end access you do not recognize."},
-  {q:"Which is a safer choice when joining a public Wi-Fi network?",a:["Use it for sensitive accounts without checking anything", "Turn off all device security", "Avoid sensitive activity on untrusted networks and use secure, official services"],correct:2,why:"Public networks may be less trustworthy. Avoid sensitive activity when you cannot verify the connection."},
-  {q:"What should you do if a friend asks you to forward a private screenshot?",a:["Forward it to a larger group", "Check whether sharing is necessary and get permission from people shown", "Post it publicly to ask for opinions"],correct:1,why:"Screenshots can contain personal details. Respect the privacy and consent of everyone shown."},
-  {q:"What does data minimization mean?",a:["Collecting or sharing only the personal data needed for a clear purpose", "Keeping every detail forever", "Making every account public"],correct:0,why:"Data minimization means limiting personal data to what is necessary for the stated purpose."},
-  {q:"A website asks for your birthday, address, and school just to show an article. What is sensible?",a:["Enter everything without checking", "Use a stranger's details", "Pause and question whether those details are necessary before sharing"],correct:2,why:"Avoid giving more personal information than a service reasonably needs."},
-  {q:"What is a safer way to handle a suspicious QR code?",a:["Scan it and sign in wherever it sends you", "Use caution and verify the destination before opening or entering information", "Share it with friends first"],correct:1,why:"QR codes can lead to misleading websites. Check the destination and avoid entering credentials on unexpected pages."},
-  {q:"What should you do when an online friend asks to move a conversation somewhere private and secret?",a:["Keep your boundaries and do not share personal details; talk to a trusted person if pressured", "Agree because secrecy proves trust", "Send your address to prove you are real"],correct:0,why:"Pressure to keep conversations secret or share personal details is a reason to pause and seek trusted support."},
-  {q:"Which statement about deleting a post is accurate?",a:["Deleting it guarantees no one kept a copy", "Deleting it removes every screenshot everywhere", "Others may already have copied or saved it, so think carefully before posting"],correct:2,why:"Deleting a post does not guarantee that copies or screenshots disappear."}
-];
-const QUESTIONS_PER_ROUND = 10;
-let quiz = [], qIndex = 0, selected = null, score = 0, finished = false;
-const questionText = $("questionText"), answerList = $("answerList"), quizFeedback = $("quizFeedback"), nextButton = $("nextQuestion"), quizHint = $("quizHint");
-function shuffle(items){ const c = [...items]; for(let i = c.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; } return c; }
-function startQuiz(){
-  quiz = shuffle(questionBank).slice(0, QUESTIONS_PER_ROUND).map(item => {
-    const answers = shuffle(item.a.map((text, index) => ({text, correct: index === item.correct})));
-    return {...item, a: answers.map(x => x.text), correct: answers.findIndex(x => x.correct)};
-  });
-  qIndex = 0; score = 0; finished = false; renderQuestion();
-}
-function renderQuestion(){
-  const item = quiz[qIndex]; selected = null; finished = false;
-  $("quizCount").textContent = "QUESTION " + (qIndex + 1) + " OF " + quiz.length;
-  $("quizProgress").style.width = (qIndex / quiz.length * 100) + "%";
-  questionText.textContent = item.q; answerList.replaceChildren(); quizFeedback.textContent = ""; quizHint.textContent = "Select one answer to continue.";
-  const box = $("quizBox"); box.classList.remove("pop"); void box.offsetWidth; box.classList.add("pop");
-  item.a.forEach((text, index) => {
-    const b = document.createElement("button"); b.type = "button"; b.className = "answer"; b.textContent = text;
-    b.addEventListener("click", () => {
-      if(selected !== null) return;
-      selected = index;
-      const ok = index === item.correct; if(ok) score++;
-      [...answerList.children].forEach((el, i) => { el.disabled = true; if(i === item.correct) el.classList.add("right"); else if(i === index) el.classList.add("wrong"); });
-      quizFeedback.textContent = (ok ? "✓ Correct! " : "Not quite. ") + item.why;
-      nextButton.disabled = false; nextButton.textContent = qIndex === quiz.length - 1 ? "See my result →" : "Next question →"; quizHint.textContent = "Score so far: " + score + "/" + (qIndex + 1);
-      nextButton.focus({preventScroll:true});
-    });
-    answerList.append(b);
-  });
-  nextButton.disabled = true; nextButton.textContent = "Next question →";
-}
-function showResult(){
-  $("quizCount").textContent = "QUIZ COMPLETE"; $("quizProgress").style.width = "100%";
-  answerList.replaceChildren(); questionText.textContent = "Your digital safety knowledge check";
-  const r = document.createElement("div"); r.className = "result-score"; r.textContent = score + "/" + quiz.length; answerList.append(r);
-  const p = document.createElement("p"), pc = score / quiz.length;
-  p.textContent = pc === 1 ? "Excellent work! You showed a strong understanding of the safety basics. Keep reviewing your privacy settings." : pc >= .7 ? "Good effort! Review the learning hub topics to strengthen the areas you missed." : "A good start. Visit the learning hub and try a fresh set of questions when you are ready.";
-  answerList.append(p);
-  quizFeedback.textContent = "You answered " + score + " out of " + quiz.length + " correctly. Your result is temporary and is not sent or saved.";
-  quizHint.textContent = ""; nextButton.disabled = false; nextButton.textContent = "Try a new random quiz ↻"; finished = true;
-}
-nextButton.addEventListener("click", () => {
-  if(finished){ startQuiz(); return; }
-  if(selected === null) return;
-  if(qIndex < quiz.length - 1){ qIndex++; renderQuestion(); } else showResult();
-});
-startQuiz();
-
-/* ---------- Checklist ---------- */
-const checklistPool = [
- ["Account visibility","I reviewed who can see my posts, stories, and profile details."],
- ["Login security","I use unique passwords and enable multi-factor authentication where available."],
- ["Location privacy","I checked location sharing, photo location tags, and app permissions."],
- ["Messages and tags","I reviewed who can message, tag, mention, or add me to groups."],
- ["Personal information","I avoid posting sensitive details such as IDs, home address, and daily routines publicly."],
- ["Recovery options","My recovery email and phone number are current and protected."],
- ["Friend requests","I verify unfamiliar friend or follow requests before accepting them."],
- ["Impersonation","I know how to report accounts pretending to be me or someone I know."],
- ["Suspicious links","I check unexpected links before opening them, even when they come from familiar accounts."],
- ["Online harassment","I know how to mute, block, and report accounts that harass or threaten me."],
- ["Evidence records","If I experience harassment, I know how to preserve relevant messages or screenshots safely."],
- ["Privacy settings","I check the privacy settings of the social media apps and websites I use."],
- ["Public Wi-Fi","I avoid accessing sensitive accounts on unfamiliar public networks when possible."],
- ["App permissions","I review which apps can access my camera, microphone, contacts, and photos."],
- ["Photo sharing","I check photos for private details, visible addresses, school names, or location clues before posting."],
- ["Daily routines","I avoid sharing real-time updates that reveal when I am away from home or where I regularly go."],
- ["Two-step verification","I enable two-step verification on important accounts whenever it is available."],
- ["Session activity","I review logged-in devices and sign out of sessions I do not recognize."],
- ["Account recovery scams","I never share verification codes or password-reset links with anyone."],
- ["Tag approval","I enable review of posts or photos I am tagged in, when the platform offers it."],
- ["Unknown contacts","I avoid sharing personal details with people whose identity I have not verified."],
- ["Stalking concerns","I review location-sharing features and remove access I no longer want to allow."],
- ["Connected apps","I remove third-party apps and website connections that I no longer use or trust."],
- ["Support options","I know where to find trusted support or report channels if online behavior makes me feel unsafe."],
- ["Profile details","I limit personal details in my bio, including school, workplace, and contact information."],
- ["Search visibility","I review whether my profile or posts can be found by people outside my contacts."],
- ["Old posts","I revisit older public posts that may reveal information I no longer want to share."],
- ["Photo backgrounds","I check the background of photos for documents, house numbers, or identifying clues."],
- ["Shared albums","I review who can view or contribute to shared photo albums and folders."],
- ["Device lock","I use a screen lock on my phone, tablet, and computer."],
- ["Software updates","I keep my device, browser, and apps updated when updates are available."],
- ["Login alerts","I turn on account alerts for unfamiliar sign-ins when the service offers them."],
- ["Password reset","I know how to use the official account-recovery process if I lose access."],
- ["Public comments","I avoid replying to comments that pressure me to reveal private details."],
- ["Group chats","I review who can add me to group chats and leave groups that make me uncomfortable."],
- ["Video calls","I check what is visible behind me before joining a video call."],
- ["Screen sharing","I close private tabs and notifications before sharing my screen."],
- ["Cloud backups","I review which accounts and devices can access my backed-up photos and files."],
- ["Shared devices","I sign out of personal accounts when using a shared or public device."],
- ["Browser privacy","I review site permissions for location, camera, microphone, and notifications."],
- ["Scam awareness","I pause and verify unexpected requests for money, codes, or personal information."],
- ["Account contacts","I check that recovery contacts and trusted devices are still familiar."],
- ["Consent before posting","I ask permission before posting identifiable photos or details about someone else."],
- ["Private messages","I avoid forwarding another person's private messages without permission."],
- ["Block list","I review blocked or restricted accounts and adjust the list when needed."],
- ["Report options","I know how to find the platform's official report option for harassment or impersonation."],
- ["Trusted support","I can identify a trusted person or official service to contact if I need help."],
- ["Data sharing","I check why an app or website needs information before submitting it."],
- ["Public profile review","I view my profile as a visitor would and remove details I do not want public."],
- ["Privacy reminders","I revisit important privacy settings after an app update or account change."]
-];
-let checks = [];
-let previousChecklist = [];
-function updateChecklist(){
- const n=checks.filter(c=>c.checked).length;
- $("checkProgress").textContent=n+" of "+checks.length+" habits reviewed";
- $("checkBar").style.width=(n/checks.length*100)+"%";
- $("checkMsg").textContent=n===checks.length?"✓ Nice. Revisit these habits every few months, because settings and apps change.":"";
- checks.forEach(input=>{
-  const status=input.closest(".check-row")?.querySelector(".print-status");
-  if(status) status.textContent=input.checked?"☑ Checked":"☐ Not checked";
- });
-}
-function renderChecklist(items){
- const container=$("privacyChecklist");container.replaceChildren();
- items.forEach(([title,description])=>{
-  const label=document.createElement("label");label.className="check-row";
-  const input=document.createElement("input");input.type="checkbox";
-  const span=document.createElement("span");span.className="habit-text";const strong=document.createElement("strong");
-  strong.textContent=title+": ";span.append(strong,document.createTextNode(description));
-  const status=document.createElement("small");status.className="print-status";status.textContent="☐ Not checked";
-  label.append(input,span,status);container.append(label);
- });
- checks=[...container.querySelectorAll('input[type="checkbox"]')];
- checks.forEach(c=>c.addEventListener("change",updateChecklist));updateChecklist();
-}
-function createNewChecklist(){
- let next=shuffle(checklistPool).slice(0,10);
- while(previousChecklist.length&&next.every(item=>previousChecklist.includes(item))) next=shuffle(checklistPool).slice(0,10);
- previousChecklist=next;renderChecklist(next);
-
-}
-createNewChecklist();
-$("newChecklist").addEventListener("click",createNewChecklist);
-$("resetChecklist").addEventListener("click",()=>{
- checks.forEach(c=>c.checked=false);
-
- updateChecklist();
-});
-function escapePrintText(value){
- return String(value).replace(/[&<>"']/g, char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
-}
-$("printChecklist").addEventListener("click",()=>{
- const rows = [...$("privacyChecklist").querySelectorAll(".check-row")].map(row=>{
-   const label = row.querySelector(".habit-text")?.innerText || row.querySelector("span")?.innerText || row.innerText || "";
-   const input = row.querySelector("input[type=checkbox]");
-   const status = input?.checked ? "☑ Checked" : "☐ Not checked";
-   return `<div class="item"><span class="habit">${escapePrintText(label)}</span><span class="status">${status}</span></div>`;
- }).join("");
- const printWindow = window.open("", "_blank", "width=900,height=700");
- if(!printWindow){
-   alert("Please allow pop-ups for this file so the checklist print preview can open.");
-   return;
- }
- printWindow.document.open();
- printWindow.document.write(`<!doctype html>
- <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
- <title>SafeHer — Digital Privacy Check-up</title>
- <style>
- @page{size:A4 portrait;margin:12mm}
- *{box-sizing:border-box}
- html,body{margin:0;padding:0;background:#fff;color:#171717;font-family:Arial,Helvetica,sans-serif}
- body{padding:0}
- h1{font-family:Georgia,serif;font-size:20pt;font-weight:400;margin:0 0 12px}
- .meta{font-size:8pt;color:#555;margin-bottom:8px}
- .checklist{display:grid;grid-template-columns:1fr;gap:6px;align-items:start}
- .item{display:flex;align-items:flex-start;justify-content:space-between;gap:7px;border:1px solid #aaa;border-radius:8px;padding:6px 8px;break-inside:avoid;page-break-inside:avoid;min-width:0}
- .habit{font-size:8.5pt;line-height:1.22;font-weight:600;overflow-wrap:anywhere}
- .status{font-size:7.5pt;font-weight:700;white-space:nowrap;flex:0 0 auto}
- .footer{font-size:8pt;color:#666;margin-top:12px}
- @media screen{body{max-width:210mm;min-height:297mm;margin:18px auto;padding:16mm;box-shadow:0 1px 8px #bbb}.toolbar{position:sticky;top:0;display:flex;justify-content:flex-end;gap:8px;background:#fff;padding:10px 0}.toolbar button{border:0;border-radius:20px;padding:10px 18px;background:#25202a;color:#fff;font-weight:700;cursor:pointer}}
- @media print{.toolbar{display:none!important}body{padding:0}}
- </style></head><body>
- 
- <div class="meta">SafeHer | Your Digital Space. Your Rules.</div>
- <h1>SafeHer — Digital Privacy Check-up</h1>
- <div class="checklist">${rows}</div>
- <p class="footer">Checklist status reflects the selections made on the SafeHer page.</p>
- <script>window.addEventListener("load",()=>setTimeout(()=>{window.focus();window.print();},250));<\/script>
- </body></html>`);
- printWindow.document.close();
-});
-
-/* ---------- Scenarios ---------- */
-const scenarios = [
- {title:"Unwanted messages",question:"You receive repeated unwanted messages from an account you do not know. The messages make you uncomfortable. What is a safer first response?",options:["Share the messages publicly and encourage people to confront the account.","Avoid engaging, use the platform's block or report tools, and consider keeping relevant records if safe.","Send the account more personal information so you can find out who it is."],correct:1,feedback:"Not engaging and using block/report tools limits contact while keeping your information private."},
- {title:"A friend shares your photo without asking",question:"A friend posts a photo of you and tags your account. You did not agree to have it shared. What is a respectful next step?",options:["Ask them to remove it and explain your preference; review tag settings.","Share one of their private photos in return.","Post their personal details publicly."],correct:0,feedback:"You can communicate your boundary, request removal, and adjust tagging controls."},
- {title:"A message asks for your login code",question:"An account claiming to be platform support asks you to send a one-time login code. What should you do?",options:["Send the code quickly.","Do not share the code; verify through the platform's official app or website.","Send a screenshot of your account settings."],correct:1,feedback:"One-time codes should remain private. Use official platform channels to check account alerts."},
- {title:"A fake profile appears",question:"You find a profile using your photos and name, messaging your friends. What helps most?",options:["Message the fake account and argue with it.","Report it as impersonation, warn friends not to engage, and secure your own account.","Delete all your own accounts immediately."],correct:1,feedback:"Reporting through the platform's impersonation process and alerting friends limits the harm."}
-];
-let scenarioIndex = Math.floor(Math.random() * scenarios.length);
-function loadScenario(){
-  const s = scenarios[scenarioIndex], opts = $("scenarioOptions");
-  $("scenarioKicker").textContent = "Scenario · " + s.title; $("scenarioQuestion").textContent = s.question; opts.replaceChildren(); $("scenarioFeedback").textContent = "";
-  s.options.forEach((text, index) => {
-    const b = document.createElement("button"); b.type = "button"; b.textContent = text;
-    b.addEventListener("click", () => {
-      [...opts.children].forEach((el, i) => { el.disabled = true; if(i === s.correct) el.classList.add("right"); else if(i === index) el.classList.add("wrong"); });
-      $("scenarioFeedback").textContent = (index === s.correct ? "✓ " : "Consider the privacy and safety risks in that choice. ") + s.feedback;
-    });
-    opts.append(b);
-  });
-}
-$("newScenario").addEventListener("click", () => { scenarioIndex = (scenarioIndex + 1) % scenarios.length; loadScenario(); });
-loadScenario();
-
-/* ---------- Red flag or fine ---------- */
-const rfItems = [
- {t:"A friend asks before tagging you in a photo.",a:"fine",why:"Asking first respects your choice about being shown online."},
- {t:"Someone keeps messaging you after you said stop.",a:"flag",why:"Repeated contact after a clear stop is a warning sign."},
- {t:"A new account asks for your school and home address.",a:"flag",why:"Strangers do not need your location details."},
- {t:"A friend reminds you to turn on two-step login.",a:"fine",why:"That is a helpful security habit."},
- {t:"Someone shares your private photo without asking.",a:"flag",why:"Sharing without consent violates privacy and may be unlawful."},
- {t:"You get a login alert and verify it in the official app.",a:"fine",why:"Checking through the official app is a safer way to confirm an alert."},
- {t:"A stranger insists you send a one-time code to verify.",a:"flag",why:"One-time codes should never be shared."},
- {t:"A classmate likes your public post.",a:"fine",why:"A single like is normal interaction, not harassment."},
- {t:"A friend asks whether you are comfortable before sharing a group photo.",a:"fine",why:"Checking first respects your choice about being shown online."},
- {t:"An account says it will expose your private details unless you reply.",a:"flag",why:"Threatening to expose private information is a serious warning sign."},
- {t:"A classmate repeatedly tags you after you asked them to stop.",a:"flag",why:"Ignoring a clear boundary and repeatedly tagging you is unwanted contact."},
- {t:"A friend sends a privacy-settings guide without asking for your password.",a:"fine",why:"Sharing general safety information without requesting credentials can be helpful."},
- {t:"A stranger asks which days your family is away from home.",a:"flag",why:"Questions about routines can reveal sensitive safety information."},
- {t:"Someone asks for your one-time password to help fix your account.",a:"flag",why:"One-time codes should never be shared, even with someone claiming to help."},
- {t:"You turn on login alerts for your account.",a:"fine",why:"Login alerts can help you notice unfamiliar access."},
- {t:"A person creates new accounts to continue messaging after you blocked them.",a:"flag",why:"Repeatedly bypassing a block to contact you is a warning sign."},
- {t:"A friend asks permission before reposting your artwork with credit.",a:"fine",why:"Asking permission and giving credit respects your work and boundaries."},
- {t:"A website requests your home address for a feature that does not need it.",a:"flag",why:"Unnecessary collection of personal information deserves caution."},
- {t:"You review which apps can use your microphone and camera.",a:"fine",why:"Checking app permissions helps limit unnecessary access."},
- {t:"Someone pressures you to turn on live location sharing all day.",a:"flag",why:"Pressure to share continuous location can compromise privacy and autonomy."},
- {t:"A message tells you to check an account notice in the official app.",a:"fine",why:"Opening the official app independently is safer than trusting a message link."},
- {t:"An account sends repeated unwanted comments about your appearance.",a:"flag",why:"Repeated unwanted comments can be harassment, especially after a boundary is set."},
- {t:"You use a different strong password for each important account.",a:"fine",why:"Unique passwords reduce the risk that one exposed password affects multiple accounts."},
- {t:"A stranger offers a prize but asks you to enter your password first.",a:"flag",why:"Unexpected prize claims that request credentials may be phishing."},
- {t:"A friend removes a photo after you say you do not want it online.",a:"fine",why:"Respecting a request to remove a photo shows respect for consent."},
- {t:"Someone posts your phone number in a public comment without permission.",a:"flag",why:"Publishing contact details without permission can expose you to unwanted contact."},
- {t:"You check the privacy policy before submitting information to a service.",a:"fine",why:"Reviewing how information is handled helps you make an informed choice."},
- {t:"A person asks you to send a photo of your school ID to prove yourself in a chat.",a:"flag",why:"Identity documents contain sensitive information and should not be sent to unverified contacts."},
- {t:"You report a fake account through the platform's official process.",a:"fine",why:"The platform's reporting process is an appropriate way to flag impersonation."},
- {t:"Someone keeps asking for your password after you already said no.",a:"flag",why:"Repeated pressure for credentials is a warning sign; passwords should remain private."},
- {t:"You limit who can add you to group chats.",a:"fine",why:"Group privacy controls can reduce unwanted contact."},
- {t:"A stranger claims they know your location and demands a reply.",a:"flag",why:"Using location knowledge to pressure someone is intimidating and should be taken seriously."},
- {t:"You ask a friend before posting a photo where they are identifiable.",a:"fine",why:"Asking before posting respects their privacy."},
- {t:"A message asks you to install an unknown app to receive a gift.",a:"flag",why:"Unknown downloads can expose devices or accounts to risk."},
- {t:"You sign out after using a shared computer.",a:"fine",why:"Signing out helps prevent the next user from accessing your account."},
- {t:"Someone creates an account pretending to be you and asks friends for money.",a:"flag",why:"Impersonation used to deceive contacts should be reported through official platform tools."},
- {t:"You keep account recovery codes somewhere private and secure.",a:"fine",why:"Recovery codes can give access to an account and should be protected."},
- {t:"A person threatens to share a private conversation unless you do what they want.",a:"flag",why:"Threats and coercion are not acceptable; consider seeking trusted or official help."},
- {t:"You check whether a post is public before publishing it.",a:"fine",why:"Checking the audience helps you understand who may see the content."},
- {t:"An online contact asks for your home address to send an unexpected gift.",a:"flag",why:"Do not share your home address with an unverified online contact."},
- {t:"A friend tells you that you can take time before replying to a message.",a:"fine",why:"Respecting someone's time and boundaries is healthy communication."},
- {t:"Someone repeatedly sends friend requests from different accounts after being declined.",a:"flag",why:"Repeated attempts to bypass a refusal can be unwanted and intrusive."},
- {t:"You turn on multi-factor authentication where available.",a:"fine",why:"An additional verification step can strengthen account security."},
- {t:"A website uses a misspelled version of a familiar brand and asks you to log in.",a:"flag",why:"Lookalike websites may be designed to collect login details."},
- {t:"You remove location tags from older public posts when you no longer want them visible.",a:"fine",why:"Reviewing older content can reduce unnecessary exposure of location clues."},
- {t:"A person forwards your private messages to a group to embarrass you.",a:"flag",why:"Sharing private communications to shame someone violates trust and privacy."},
- {t:"You verify an unusual request by contacting your friend through a separate known channel.",a:"fine",why:"A separate trusted channel can help confirm whether an account was compromised."},
- {t:"Someone says they will publish your private information if you block them.",a:"flag",why:"Threatening exposure to prevent someone from setting boundaries is coercive."},
- {t:"You ask a trusted adult or support service for guidance about an online concern.",a:"fine",why:"Seeking help from a trusted person or appropriate service is a sensible step."},
- {t:"An account asks you to keep a conversation secret and send personal photos.",a:"flag",why:"Pressure for secrecy and personal images is a reason to stop and seek trusted support."}
-]
-let rfOrder = [], rfI = 0, rfScore = 0, rfDone = false;
-const rfBtns = [...document.querySelectorAll("#rfBtns button")], rfNext = $("rfNext");
-function rfRender(){
-  const it = rfOrder[rfI];
-  $("rfCount").textContent = "CARD " + (rfI + 1) + " OF " + rfOrder.length; $("rfText").textContent = it.t; $("rfFeedback").textContent = "";
-  rfBtns.forEach(b => { b.disabled = false; b.classList.remove("right", "wrong"); b.hidden = false; });
-  rfNext.disabled = true; rfNext.textContent = "Next →"; rfDone = false;
-}
-const RF_QUESTIONS_PER_ROUND = 10;
-function rfStart(){ rfOrder = shuffle(rfItems).slice(0, RF_QUESTIONS_PER_ROUND); rfI = 0; rfScore = 0; rfRender(); }
-rfBtns.forEach(b => b.addEventListener("click", () => {
-  const it = rfOrder[rfI], ok = b.dataset.ans === it.a; if(ok) rfScore++;
-  rfBtns.forEach(x => { x.disabled = true; if(x.dataset.ans === it.a) x.classList.add("right"); else if(x === b) x.classList.add("wrong"); });
-  $("rfFeedback").textContent = (ok ? "✓ " : "Not quite. ") + it.why;
-  rfNext.disabled = false; rfNext.textContent = rfI === rfOrder.length - 1 ? "See my score →" : "Next →";
-}));
-rfNext.addEventListener("click", () => {
-  if(rfDone){ rfStart(); return; }
-  if(rfI < rfOrder.length - 1){ rfI++; rfRender(); return; }
-  $("rfCount").textContent = "ALL DONE"; $("rfText").textContent = "You spotted " + rfScore + " of " + rfOrder.length + ".";
-  rfBtns.forEach(b => b.hidden = true); $("rfFeedback").textContent = "Trust your instincts. If something feels wrong, you can block, report, and ask for help.";
-  rfNext.textContent = "Play again ↻"; rfDone = true;
-});
-rfStart();
-
-/* ---------- Privacy detective activity ---------- */
-(function(){
- const root=$("privacyDetective");if(!root)return;
- const choicesEl=$("detectiveChoices"),feedback=$("detectiveFeedback");
- const profileSets=[
-  {name:"Mika’s public profile",items:[["Favorite music","Pop and indie playlists",false],["Home address","Full house and street address",true],["Daily schedule","Exact time the person leaves home and returns",true],["Creative hobby","Drawing and digital art",false],["Live location","Current location shared with everyone",true],["Personal phone number","Visible to all profile visitors",true]]},
-  {name:"Ari’s social profile",items:[["School details","Exact school name, section, and classroom",true],["Favorite book","A fantasy novel series",false],["Weekend routine","Usual time and place visited every Saturday",true],["Pet photo","A picture of a pet without location details",false],["Private email","Personal email displayed publicly",true],["Favorite sport","Enjoys playing badminton",false]]},
-  {name:"Leah’s creator page",items:[["Art portfolio","Drawings shared for public viewing",false],["Workplace location","Exact building and usual shift hours",true],["Account recovery answer","A public answer to a security question",true],["Favorite movie genre","Science fiction and comedy",false],["Live travel update","Post showing they are currently away from home",true],["Favorite color","Purple and blue",false]]},
-  {name:"Nina’s gaming profile",items:[["Gaming username","A nickname not linked to real identity",false],["Home landmark","A photo clearly showing the house entrance",true],["Daily online schedule","Exact times they are usually home alone",true],["Favorite game","A popular multiplayer game",false],["Login code","A one-time verification code in a public post",true],["Favorite character","A character from a game they enjoy",false]]},
-  {name:"Sam’s photo profile",items:[["Public event photo","A group photo from a public community event",false],["Photo location data","An image revealing the exact home location",true],["Daily commute","Exact route and time they travel alone",true],["Favorite food","Enjoys making pasta dishes",false],["Personal ID","A clear photo of an ID card",true],["Creative interest","Likes taking landscape photographs",false]]},
-  {name:"Bea’s student profile",items:[["Study interest","Interested in science and technology",false],["Class timetable","A complete timetable with room numbers",true],["Emergency contact","A family member’s private phone number",true],["Favorite subject","Enjoys learning history",false],["Current location","Live location visible to all followers",true],["School project","A general description of a class project",false]]},
-  {name:"Elle’s public account",items:[["Favorite music","A playlist of favorite songs",false],["Personal email","Private email used for account recovery",true],["Vacation dates","Exact dates the household will be empty",true],["Drawing hobby","A sample of original artwork",false],["Password hint","A hint that reveals part of a password",true],["Favorite movie","A movie they enjoy watching",false]]},
-  {name:"Joy’s community profile",items:[["Community interest","Volunteers for a public clean-up event",false],["Home directions","Directions to the exact home address",true],["Real-time check-in","A live check-in at a private location",true],["Favorite activity","Enjoys reading and cycling",false],["Personal number","A mobile number open to everyone",true],["Public poster","A poster for an open community event",false]]},
-  {name:"Rae’s travel profile",items:[["Scenery photo","A landscape photo without location metadata",false],["Hotel room details","Room number and current hotel location",true],["Travel dates","Exact dates no one will be home",true],["Favorite destination","A country they hope to visit",false],["Boarding pass","A photo showing booking and identity details",true],["Travel hobby","Enjoys learning about different cultures",false]]},
-  {name:"Toni’s messaging profile",items:[["Favorite emoji","A set of favorite emojis",false],["Verification code","A one-time code sent by the platform",true],["Private group link","An invite link to a private support group",true],["Favorite podcast","A podcast they listen to",false],["Home Wi-Fi details","Network name and password posted publicly",true],["Reading interest","Enjoys mystery novels",false]]},
-  {name:"Kim’s public page",items:[["Volunteer interest","Interested in helping at community events",false],["Childhood address","The exact address of a former home",true],["Routine location","A regular place and time they can be found alone",true],["Favorite recipe","A recipe they like to cook",false],["Personal document","A photo of a document with identifying numbers",true],["Art interest","Enjoys painting landscapes",false]]},
-  {name:"Alex’s profile",items:[["Favorite subject","Enjoys mathematics",false],["Security question","A public post revealing a password-recovery answer",true],["Family phone number","A relative’s private contact number",true],["Music hobby","Plays guitar in their free time",false],["Live location tag","A real-time location tag at home",true],["Favorite animal","Likes dogs and cats",false]]}
- ];
- let previous=-1;
- function renderProfile(){
-  let next=Math.floor(Math.random()*profileSets.length);
-  if(profileSets.length>1)while(next===previous)next=Math.floor(Math.random()*profileSets.length);
-  previous=next;
-  const profile=profileSets[next];
-  $("detectiveProfileName").textContent=profile.name;
-  choicesEl.replaceChildren();
-  feedback.textContent="";
-  [...profile.items].sort(()=>Math.random()-.5).forEach(([label,detail,risk])=>{
-   const row=document.createElement("label");row.className="detective-choice";
-   const input=document.createElement("input");input.type="checkbox";input.dataset.risk=String(risk);
-   const span=document.createElement("span");span.className="habit-text";const strong=document.createElement("strong");
-   strong.textContent=label+": ";span.append(strong,document.createTextNode(detail));
-   row.append(input,span);choicesEl.append(row);
-  });
- }
- $("checkDetective").addEventListener("click",()=>{
-  const choices=[...choicesEl.querySelectorAll('input[type="checkbox"]')];
-  let correct=0,missed=0,extra=0;
-  choices.forEach(input=>{
-   const risky=input.dataset.risk==="true",row=input.closest(".detective-choice");
-   row.classList.remove("correct-pick","missed-pick");
-   if(input.checked&&risky){correct++;row.classList.add("correct-pick");}
-   else if(!input.checked&&risky){missed++;row.classList.add("missed-pick");}
-   else if(input.checked&&!risky){extra++;row.classList.add("missed-pick");}
-  });
-  const total=choices.filter(x=>x.dataset.risk==="true").length;
-  feedback.textContent=correct===total&&missed===0&&extra===0
-   ?"✓ Great work! You identified all the details that should not be public."
-   :"You identified "+correct+" of "+total+" risky details. Review the highlighted choices and consider what could reveal someone's identity, routine, or location.";
- });
- $("resetDetective").addEventListener("click",renderProfile);
- renderProfile();
-})();
-
-
-/* ---------- Scroll-scrubbed statement ---------- */
-(function(){
-  const el = $("scrubText"); if(!el) return;
-  const words = el.textContent.trim().split(/\s+/); el.textContent = "";
-  const spans = words.map((w, i) => { const sp = document.createElement("span"); sp.className = "sw"; sp.textContent = w; el.append(sp); if(i < words.length - 1) el.append(document.createTextNode(" ")); return sp; });
-  if(reduceMotion){ spans.forEach(sp => sp.classList.add("lit")); return; }
-  let ticking = false;
-  function update(){
-    ticking = false; const r = el.getBoundingClientRect(); if(r.bottom < 0 || r.top > innerHeight) return;
-    const p = Math.min(1, Math.max(0, (innerHeight * .82 - r.top) / (r.height + innerHeight * .25)));
-    const n = Math.round(p * spans.length); spans.forEach((sp, i) => sp.classList.toggle("lit", i < n));
-  }
-  addEventListener("scroll", () => { if(!ticking){ ticking = true; requestAnimationFrame(update); } }, {passive:true});
-  addEventListener("resize", update); document.addEventListener("pagechange", () => setTimeout(update, 60)); update();
-})();
-
-/* ---------- Live clock in the closing section ---------- */
-(function(){
-  const el = $("liveTime"); if(!el) return;
-  const f = () => { el.textContent = new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit", hour12:false}); };
-  f(); setInterval(f, 15000);
-})();
-</script>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/learn.js"></script>
+<script src="js/toolkit.js"></script>
 </body>
 </html>
